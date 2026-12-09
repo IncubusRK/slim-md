@@ -1,4 +1,4 @@
-package com.strofa.viewer
+package com.slimmd.viewer
 
 import android.content.Context
 import android.content.Intent
@@ -74,8 +74,8 @@ object MimeTypes {
 
 object DocumentSourceFactory {
 
-    const val EXTRA_URI = "com.strofa.viewer.extra.URI"
-    const val EXTRA_NAME = "com.strofa.viewer.extra.NAME"
+    const val EXTRA_URI = "com.slimmd.viewer.extra.URI"
+    const val EXTRA_NAME = "com.slimmd.viewer.extra.NAME"
 
     /** Returns null when the intent does not carry a document. */
     fun fromIntent(context: Context, intent: Intent?): DocumentSource? {

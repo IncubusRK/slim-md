@@ -85,10 +85,10 @@ async function main() {
 
   const suspicious = packages.filter((p) => !isPermissive(p.license));
   const lines = [];
-  lines.push("Strofa — лицензии сторонних компонентов");
+  lines.push("Slim MD — лицензии сторонних компонентов");
   lines.push("========================================");
   lines.push("");
-  lines.push("Собственный код Strofa распространяется по лицензии MIT (см. LICENSE).");
+  lines.push("Собственный код Slim MD распространяется по лицензии MIT (см. LICENSE).");
   lines.push("Сторонние компоненты ниже сохраняют свои лицензии.");
   lines.push("");
   lines.push("Примечания:");

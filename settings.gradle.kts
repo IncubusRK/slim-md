@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Strofa"
+rootProject.name = "Slim MD"
 include(":app")

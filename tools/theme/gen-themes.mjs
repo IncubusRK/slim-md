@@ -3,7 +3,7 @@
 //
 //   node tools/theme/gen-themes.mjs            # regenerate committed asset
 //
-// Theme tokens are mapped to Strofa's palette schema. Run after changing the
+// Theme tokens are mapped to Slim MD's palette schema. Run after changing the
 // list below; the output is committed, the app never fetches anything at runtime.
 
 import { writeFile, mkdir } from "node:fs/promises";

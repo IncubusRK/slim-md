@@ -1,4 +1,4 @@
-# Strofa
+# Slim MD
 
 Лёгкий просмотрщик Markdown для Android: GFM-таблицы, Mermaid, подсветка кода, светлая/тёмная тема,
 поиск, копирование исходного Markdown из выделения, шаринг файла и диаграмм (PNG).
@@ -53,7 +53,7 @@ npm run build
 
 ## Структура
 
-- `app/src/main/java/com/Strofa/viewer` — нативная оболочка.
+- `app/src/main/java/com/Slim MD/viewer` — нативная оболочка.
 - `app/src/main/assets/viewer` — HTML/CSS/JS страница просмотра (`viewer.js` — сборка).
 - `tools/js` — исходники рендерера и сборка (esbuild).
 - `docs/CONTRACT.md` — интерфейсы нативной части и WebView.
@@ -65,15 +65,15 @@ npm run build
    `powershell
    git init
    git add .
-   git commit -m "Strofa 1.0"
-   git remote add origin https://github.com/<user>/Strofa.git
+   git commit -m "Slim MD 1.0"
+   git remote add origin https://github.com/<user>/Slim MD.git
    git push -u origin main
    `
 2. CI уже настроен (.github/workflows/android.yml): на push/PR собираются debug и release APK,
    на тег * они прикрепляются к GitHub Release.
 3. Подпись релиза. Сгенерировать ключ (один раз, хранить в тайне):
    `powershell
-   keytool -genkeypair -v -keystore release.jks -alias Strofa -keyalg RSA -keysize 4096 -validity 10000
+   keytool -genkeypair -v -keystore release.jks -alias Slim MD -keyalg RSA -keysize 4096 -validity 10000
    `
    Локально — скопировать keystore.properties.example в keystore.properties и указать путь/пароли
    (keystore.properties и *.jks в .gitignore). Для CI — добавить secrets:

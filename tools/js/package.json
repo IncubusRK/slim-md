@@ -1,5 +1,5 @@
 {
-  "name": "Strofa-tools",
+  "name": "Slim MD-tools",
   "private": true,
   "type": "module",
   "description": "Vendoring and bundling of the in-WebView Markdown renderer",

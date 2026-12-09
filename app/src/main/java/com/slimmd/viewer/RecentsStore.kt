@@ -1,4 +1,4 @@
-package com.strofa.viewer
+package com.slimmd.viewer
 
 import android.content.Context
 import android.content.Intent

@@ -1,4 +1,4 @@
-// Strofa WebView renderer entry point: boot, rendering, ML API.
+// Slim MD WebView renderer entry point: boot, rendering, ML API.
 
 import DOMPurify from "dompurify";
 
@@ -258,7 +258,7 @@ function queueDiagramRefresh(position, scrolls) {
       if (position) restorePosition(root, position);
     })
     .catch((err) => {
-      console.warn("[Strofa] diagram refresh failed", err);
+      console.warn("[Slim MD] diagram refresh failed", err);
     });
   return appearanceQueue;
 }
@@ -457,7 +457,7 @@ function pickTitle(headings) {
   const heading = headings.find((item) => item.level === 1) || headings[0];
   if (heading && heading.text) return heading.text.trim();
   const name = (state.cfg.name || "").replace(/\.(md|markdown|mdown)$/i, "");
-  return name || "Strofa";
+  return name || "Slim MD";
 }
 
 function renderErrorBlock(message) {
@@ -558,7 +558,7 @@ async function boot(userCfg = {}) {
     postDocEvent({ type: "rendered", ms, diagrams: result.diagrams.length });
     if (!isNative()) {
       console.info(
-        "[Strofa] rendered",
+        "[Slim MD] rendered",
         ms + "ms",
         result.diagrams.length + " diagram(s)",
         scheme + "/" + brightness,
@@ -572,7 +572,7 @@ async function boot(userCfg = {}) {
     };
   } catch (err) {
     const message = err && err.message ? err.message : String(err);
-    console.warn("[Strofa] boot failed", err);
+    console.warn("[Slim MD] boot failed", err);
     state.rendered = false;
     state.source = "";
     if (diagrams) diagrams.setSources([]);
@@ -775,7 +775,7 @@ function init() {
   if (!isNative()) {
     // Debug mode in a normal browser: boot with a sensible default config.
     const cfg = debugConfig();
-    boot(cfg).catch((err) => console.error("[Strofa] debug boot failed", err));
+    boot(cfg).catch((err) => console.error("[Slim MD] debug boot failed", err));
   }
 }
 
@@ -790,4 +790,4 @@ if (document.readyState === "loading") {
 }
 
 // Keep the exported helper reachable for debugging from the console.
-window.__Strofa = { state, getTokens };
+window.__SlimMD = { state, getTokens };

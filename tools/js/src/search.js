@@ -226,7 +226,7 @@ export function createSearch({ root }) {
         const range = ranges[index];
         if (range) CSS.highlights.set(HIGHLIGHT_CURRENT, new Highlight(range));
       } catch (err) {
-        console.warn("[Strofa] highlight paint failed", err);
+        console.warn("[Slim MD] highlight paint failed", err);
       }
     } else {
       marks.forEach((list) => {

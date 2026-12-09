@@ -155,7 +155,7 @@ export async function loadThemes() {
       }
       catalog = data;
     } catch (err) {
-      console.warn("[Strofa] themes.json недоступен, используется fallback", err);
+      console.warn("[Slim MD] themes.json недоступен, используется fallback", err);
       catalog = FALLBACK;
     }
     return catalog;

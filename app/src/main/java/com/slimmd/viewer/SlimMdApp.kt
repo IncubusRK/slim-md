@@ -1,10 +1,10 @@
-package com.strofa.viewer
+package com.slimmd.viewer
 
 import android.app.Application
 import android.content.pm.ApplicationInfo
 import android.webkit.WebView
 
-class StrofaApp : Application() {
+class SlimMdApp : Application() {
 
     override fun onCreate() {
         super.onCreate()

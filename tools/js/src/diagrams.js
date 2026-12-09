@@ -224,7 +224,7 @@ export function createDiagramController({
         if (onLayoutChange) onLayoutChange(wrap);
         return true;
       } catch (err) {
-        console.warn("[Strofa] mermaid render failed", n, err);
+        console.warn("[Slim MD] mermaid render failed", n, err);
         if (myGeneration === generation) showError(n, wrap, err);
         return false;
       }
@@ -302,7 +302,7 @@ export function createDiagramController({
       if (!ok && notify) notify("Не удалось сохранить PNG");
       return ok;
     } catch (err) {
-      console.warn("[Strofa] PNG export failed", err);
+      console.warn("[Slim MD] PNG export failed", err);
       if (notify) {
         notify(
           err && err.tooLarge

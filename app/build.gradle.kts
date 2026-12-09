@@ -14,12 +14,12 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.strofa.viewer"
+    namespace = "com.slimmd.viewer"
     compileSdk = 36
     buildToolsVersion = "36.0.0"
 
     defaultConfig {
-        applicationId = "com.strofa.viewer"
+        applicationId = "com.slimmd.viewer"
         minSdk = 31
         targetSdk = 36
         versionCode = 1

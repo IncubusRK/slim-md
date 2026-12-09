@@ -1,4 +1,4 @@
-# Strofa
+# Slim MD
 
 Лёгкий просмотрщик Markdown для Android. Открывает `.md` из любого файлового менеджера,
 рендерит офлайн и не требует интернета — только для внешних картинок.
@@ -24,14 +24,14 @@
 ## Пример кода
 
 ```kotlin
-fun open(name: String) = Strofa.viewer {
+fun open(name: String) = Slim MD.viewer {
     theme("tokyo-night")
     font("serif")
     render(name)
 }
 ```
 
-> Strofa не редактирует файлы — только читает и показывает.
+> Slim MD не редактирует файлы — только читает и показывает.
 > Ваши документы остаются там, где вы их хранили.
 
 ```mermaid

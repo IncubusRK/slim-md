@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Strofa contributors
+Copyright (c) 2026 Slim MD contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -22,7 +22,7 @@ SOFTWARE.
 
 ---
 
-Собственный код Strofa (Kotlin-оболочка, WebView-рендерер в tools/js/src,
+Собственный код Slim MD (Kotlin-оболочка, WebView-рендерер в tools/js/src,
 скрипты сборки и ресурсы) распространяется по лицензии MIT, указанной выше.
 
 Сторонние компоненты сохраняют свои лицензии и включены без модификаций:

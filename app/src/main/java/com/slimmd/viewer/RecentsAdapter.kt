@@ -1,4 +1,4 @@
-package com.strofa.viewer
+package com.slimmd.viewer
 
 import android.text.format.DateUtils
 import android.view.LayoutInflater

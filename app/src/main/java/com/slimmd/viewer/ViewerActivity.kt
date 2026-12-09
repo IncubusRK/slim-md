@@ -1,4 +1,4 @@
-package com.strofa.viewer
+package com.slimmd.viewer
 
 import android.content.ActivityNotFoundException
 import android.content.ClipData
@@ -105,7 +105,7 @@ class ViewerActivity : AppCompatActivity() {
         appliedFont = prefs.fontFamily
         appliedScale = prefs.fontScale
 
-        setTheme(R.style.Theme_Strofa_Viewer)
+        setTheme(R.style.Theme_SlimMD_Viewer)
         super.onCreate(savedInstanceState)
         UiKit.edgeToEdge(this)
         window.setBackgroundDrawable(ColorDrawable(palette.bg))

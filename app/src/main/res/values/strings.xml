@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Strofa</string>
+    <string name="app_name">Slim MD</string>
 
     <!-- Intent filters -->
-    <string name="open_with_markdown">Open with Strofa</string>
-    <string name="open_with_text">Open text with Strofa</string>
-    <string name="share_to_strofa">Share to Strofa</string>
+    <string name="open_with_markdown">Open with Slim MD</string>
+    <string name="open_with_text">Open text with Slim MD</string>
+    <string name="share_to_strofa">Share to Slim MD</string>
 
     <!-- Common -->
     <string name="dialog_ok">OK</string>
@@ -106,7 +106,7 @@
     <string name="reset_confirm_message">Colour scheme, brightness, font and text size will return to defaults.</string>
 
     <!-- About -->
-    <string name="about_title">About Strofa</string>
+    <string name="about_title">About Slim MD</string>
     <string name="about_description">A lightweight offline Markdown viewer.</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_licenses">Rendering: remark/unified (MIT), DOMPurify (MPL-2.0/Apache-2.0), highlight.js (BSD-3-Clause), Mermaid (MIT), elkjs bundled with Mermaid (EPL-2.0, github.com/kieler/elkjs)\nIcons: Lucide (ISC)\nThemes: OpenCode (MIT)\nApp icon and illustration: generated for the project</string>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Strofa</string>
+    <string name="app_name">Slim MD</string>
 
     <!-- Intent filters -->
-    <string name="open_with_markdown">Открыть в Strofa</string>
-    <string name="open_with_text">Открыть текст в Strofa</string>
-    <string name="share_to_strofa">Поделиться в Strofa</string>
+    <string name="open_with_markdown">Открыть в Slim MD</string>
+    <string name="open_with_text">Открыть текст в Slim MD</string>
+    <string name="share_to_strofa">Поделиться в Slim MD</string>
 
     <!-- Common -->
     <string name="dialog_ok">ОК</string>

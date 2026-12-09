@@ -1,4 +1,4 @@
-# Strofa — демо-документ
+# Slim MD — демо-документ
 
 Проверка **рендера**, *курсива*, ~~зачёркивания~~, `инлайн-кода`, [ссылки](https://example.com) и
 длинного-слова-которое-не-должно-ломать-вёрстку-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.
@@ -61,7 +61,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     participant U as Пользователь
-    participant A as Strofa
+    participant A as Slim MD
     U->>A: Открыть файл
     A-->>U: Документ
     U->>A: «Поделиться»
