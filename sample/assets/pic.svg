@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160">
+  <rect width="480" height="160" rx="16" fill="#2f6feb" opacity="0.12"/>
+  <rect x="1" y="1" width="478" height="158" rx="16" fill="none" stroke="#2f6feb" stroke-width="2"/>
+  <text x="240" y="70" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#2f6feb">MarkLite</text>
+  <text x="240" y="108" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#6b7280">локальная картинка из папки документа</text>
+</svg>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru" data-theme="light" data-scheme="paper" data-font="sans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src http: https: data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>MarkLite</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <main id="content" class="markdown-body" role="document"></main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div id="diagram-overlay" class="overlay" hidden aria-hidden="true">
+    <div id="overlay-stage" class="overlay-stage">
+      <div id="overlay-canvas" class="overlay-canvas"></div>
+    </div>
+    <div class="overlay-bar" role="toolbar" aria-label="Диаграмма">
+      <button type="button" data-act="zoom-out" aria-label="Уменьшить">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" data-act="zoom-in" aria-label="Увеличить">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" data-act="fit" aria-label="Вписать в экран">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" data-act="share" aria-label="Поделиться PNG" title="Поделиться PNG">PNG</button>
+      <button type="button" data-act="close" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

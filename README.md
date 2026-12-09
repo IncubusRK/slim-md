@@ -1,0 +1,66 @@
+# MarkLite
+
+Лёгкий просмотрщик Markdown для Android: GFM-таблицы, Mermaid, подсветка кода, светлая/тёмная тема,
+поиск, копирование исходного Markdown из выделения, шаринг файла и диаграмм (PNG).
+
+- `minSdk 31`, `targetSdk 36`, Kotlin + AppCompat, без Compose и Material.
+- Рендеринг — WebView с полностью офлайн-сборкой: remark + DOMPurify + highlight.js + mermaid.
+- Регистрируется в системе для `.md` и `text/plain` (VIEW/SEND/OPEN_DOCUMENT).
+
+## Сборка
+
+```powershell
+# JDK 21 и Gradle 8.14 прописаны в gradle.properties / wrapper
+.\gradlew.bat assembleDebug
+# APK: app\build\outputs\apk\debug\app-debug.apk
+
+# пересобрать JS-рендерер после правок tools/js/src
+cd tools\js
+npm run build
+```
+
+## Тесты на эмуляторе
+
+```powershell
+.\scripts\emulator.ps1   # поднять AVD Pixel_10_Pro и дождаться загрузки
+.\scripts\install.ps1    # собрать и установить debug APK
+.\scripts\smoke.ps1      # открыть sample.md, снять скриншоты, проверить кэш/логи
+```
+
+## Структура
+
+- `app/src/main/java/com/marklite/viewer` — нативная оболочка.
+- `app/src/main/assets/viewer` — HTML/CSS/JS страница просмотра (`viewer.js` — сборка).
+- `tools/js` — исходники рендерера и сборка (esbuild).
+- `docs/CONTRACT.md` — интерфейсы нативной части и WebView.
+- `sample` — демо-документы для проверки.
+
+## Публикация на GitHub и релизная сборка
+
+1. git init, первый коммит, затем создать репозиторий и запушить:
+   `powershell
+   git init
+   git add .
+   git commit -m "MarkLite 1.0"
+   git remote add origin https://github.com/<user>/marklite.git
+   git push -u origin main
+   `
+2. CI уже настроен (.github/workflows/android.yml): на push/PR собираются debug и release APK,
+   на тег * они прикрепляются к GitHub Release.
+3. Подпись релиза. Сгенерировать ключ (один раз, хранить в тайне):
+   `powershell
+   keytool -genkeypair -v -keystore release.jks -alias marklite -keyalg RSA -keysize 4096 -validity 10000
+   `
+   Локально — скопировать keystore.properties.example в keystore.properties и указать путь/пароли
+   (keystore.properties и *.jks в .gitignore). Для CI — добавить secrets:
+   KEYSTORE_BASE64 ([Convert]::ToBase64String([IO.File]::ReadAllBytes("release.jks"))),
+   KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD.
+4. Выпуск версии: поднять ersionCode/ersionName в pp/build.gradle.kts, затем
+   `powershell
+   git tag v1.0.0
+   git push origin v1.0.0
+   `
+   Workflow соберёт APK и создаст релиз.
+
+Без keystore.properties релизная сборка подписывается debug-ключом — удобно для личных сборок,
+но для публичного релиза нужен свой ключ (иначе обновления не установятся поверх).

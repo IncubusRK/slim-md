@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MarkLite</string>
+
+    <!-- Intent filters -->
+    <string name="open_with_markdown">Открыть в MarkLite</string>
+    <string name="open_with_text">Открыть текст в MarkLite</string>
+    <string name="share_to_marklite">Поделиться в MarkLite</string>
+
+    <!-- Common -->
+    <string name="dialog_ok">ОК</string>
+    <string name="cancel">Отмена</string>
+    <string name="remove">Удалить</string>
+    <string name="reset">Сбросить</string>
+    <string name="retry">Повторить</string>
+    <string name="action_back">Назад</string>
+    <string name="untitled">Без названия</string>
+    <string name="shared_text_name">Текст из шаринга</string>
+
+    <!-- Recent documents -->
+    <string name="recents_empty_title">Пока ничего не открыто</string>
+    <string name="recents_empty_text">Откройте файл Markdown, чтобы он появился здесь.</string>
+    <string name="open_file">Открыть файл</string>
+    <string name="recent_shared_text">Текст из шаринга</string>
+    <string name="content_desc_document">Документ</string>
+    <string name="remove_recent_title">Удалить из недавних?</string>
+    <string name="remove_recent_message">«%1$s» исчезнет из списка. Сам файл не удаляется.</string>
+    <string name="menu_clear_recents">Очистить список</string>
+    <string name="clear_recents_title">Очистить недавние?</string>
+    <string name="clear_recents_message">Список недавно открытых файлов будет очищен. Сами файлы не удаляются.</string>
+    <string name="clear">Очистить</string>
+    <string name="empty_history_title">История отключена</string>
+    <string name="empty_history_text">Включите историю в настройках, чтобы видеть здесь недавно открытые файлы.</string>
+
+    <string name="file_unavailable_title">Файл больше недоступен</string>
+    <string name="file_unavailable_message">Возможно, он удалён или доступ к нему отозван. Выберите файл заново или удалите запись из списка.</string>
+    <string name="choose_file">Выбрать файл</string>
+    <string name="remove_from_list">Удалить из списка</string>
+    <string name="toast_removed">Удалено</string>
+
+    <!-- Viewer menu and actions -->
+    <string name="menu_search">Поиск</string>
+    <string name="menu_settings">Настройки</string>
+    <string name="menu_about">О программе</string>
+    <string name="menu_more">Ещё</string>
+    <string name="menu_rotate">Повернуть</string>
+    <string name="menu_share">Поделиться</string>
+    <string name="menu_copy_all">Копировать всё</string>
+    <string name="action_copy_markdown">Копировать Markdown</string>
+    <string name="action_share_fragment">Поделиться фрагментом</string>
+    <string name="share_chooser_title">Поделиться документом</string>
+
+    <!-- Search panel -->
+    <string name="search_hint">Найти в документе</string>
+    <string name="search_prev">Предыдущее совпадение</string>
+    <string name="search_next">Следующее совпадение</string>
+    <string name="search_close">Закрыть поиск</string>
+    <string name="search_counter">%1$d/%2$d</string>
+
+    <!-- Toasts -->
+    <string name="toast_no_selection">Нет выделения</string>
+    <string name="toast_copied">Скопировано</string>
+    <string name="toast_share_failed">Не удалось поделиться файлом</string>
+    <string name="share_image_failed">Не удалось поделиться изображением</string>
+    <string name="share_image_too_large">Изображение слишком большое для отправки</string>
+    <string name="toast_open_failed">Не удалось открыть ссылку</string>
+
+    <!-- Errors -->
+    <string name="error_title">Не удалось открыть документ</string>
+    <string name="error_unsupported">Этот тип документа не поддерживается.</string>
+    <string name="error_read">Не удалось прочитать файл.</string>
+    <string name="error_security">Доступ к файлу запрещён. Попробуйте открыть его ещё раз.</string>
+    <string name="error_no_stream">Не удалось открыть файл.</string>
+    <string name="error_too_large">Файл слишком большой.</string>
+    <string name="error_write">Не удалось подготовить документ к просмотру.</string>
+    <string name="error_empty_uri">Документ не передан.</string>
+    <string name="error_renderer_missing">Файлы рендерера отсутствуют. Пересоберите приложение.</string>
+    <string name="error_render">Не удалось отобразить документ.</string>
+    <string name="error_timeout">Отображение занимает слишком много времени.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="section_appearance">Оформление</string>
+    <string name="section_text">Текст</string>
+    <string name="label_scheme">Цветовая схема</string>
+    <string name="label_brightness">Яркость</string>
+    <string name="label_font">Шрифт</string>
+    <string name="label_text_size">Размер текста</string>
+    <string name="brightness_system">Как в системе</string>
+    <string name="brightness_light">Светлая</string>
+    <string name="brightness_dark">Тёмная</string>
+    <string name="font_sans">Sans</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_mono">Monospace</string>
+    <string name="font_preview">Съешь ещё этих мягких булок 0123</string>
+    <string name="text_size_percent">%1$d%%</string>
+    <string name="settings_reset">Сбросить настройки оформления</string>
+    <string name="settings_recent_section">Недавние</string>
+    <string name="history_enabled">Сохранять историю открытых файлов</string>
+    <string name="history_enabled_hint">Недавно открытые файлы появятся на главном экране.</string>
+    <string name="history_disable_title">Очистить список недавних и больше не сохранять?</string>
+    <string name="history_disable_message">Текущий список будет очищен. Сами файлы не удаляются.</string>
+    <string name="history_disable_confirm">Очистить и отключить</string>
+    <string name="reset_confirm_title">Сбросить оформление?</string>
+    <string name="reset_confirm_message">Цветовая схема, яркость, шрифт и размер текста вернутся к значениям по умолчанию.</string>
+
+    <!-- About -->
+    <string name="about_title">О программе</string>
+    <string name="about_description">Лёгкий офлайн-просмотрщик Markdown.</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_licenses">Рендеринг: remark/unified (MIT), DOMPurify (MPL-2.0/Apache-2.0), highlight.js (BSD-3-Clause), Mermaid (MIT), elkjs в составе Mermaid (EPL-2.0, github.com/kieler/elkjs)\nИконки: Lucide (ISC)\nТемы: OpenCode (MIT)\nИконка и иллюстрация: сгенерированы для проекта</string>
+    <string name="licenses_title">Лицензии</string>
+    <string name="licenses_missing">Файл лицензий отсутствует в ресурсах приложения.</string>
+
+    <string name="loading_opening">Открываю документ…</string>
+    <string name="loading_rendering">Рендеринг…</string>
+</resources>

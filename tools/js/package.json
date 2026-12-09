@@ -1,0 +1,23 @@
+{
+  "name": "marklite-tools",
+  "private": true,
+  "type": "module",
+  "description": "Vendoring and bundling of the in-WebView Markdown renderer",
+  "scripts": {
+    "build": "node build.mjs",
+    "install-libs": "node install-libs.mjs"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "esbuild": "^0.28.2",
+    "hast-util-to-html": "^9.0.7",
+    "highlight.js": "^11.12.0",
+    "mdast-util-to-hast": "^13.2.2",
+    "mermaid": "^12.4.1",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0"
+  }
+}

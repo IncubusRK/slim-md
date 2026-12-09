@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Neutral placeholders. Every Activity repaints itself from themes.json at runtime,
+         these values only exist so XML inflation has sane colours. -->
+    <color name="neutral_bg">#FFFFFFFF</color>
+    <color name="neutral_surface">#FFF5F7FA</color>
+    <color name="neutral_fg">#FF1B1F23</color>
+    <color name="neutral_muted">#FF5B6573</color>
+    <color name="neutral_accent">#FF2F6FEB</color>
+    <color name="neutral_on_accent">#FFFFFFFF</color>
+    <color name="neutral_border">#FFE1E5EA</color>
+    <color name="neutral_ripple">#14000000</color>
+
+    <color name="window_bg">#FFFFFFFF</color>
+</resources>

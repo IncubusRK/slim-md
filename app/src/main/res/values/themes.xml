@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MarkLite" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/neutral_surface</item>
+        <item name="colorPrimaryDark">@color/window_bg</item>
+        <item name="colorAccent">@color/neutral_accent</item>
+        <item name="colorControlNormal">@color/neutral_fg</item>
+        <item name="colorControlActivated">@color/neutral_accent</item>
+        <item name="colorControlHighlight">@color/neutral_ripple</item>
+        <item name="android:windowBackground">@color/window_bg</item>
+        <item name="android:textColorPrimary">@color/neutral_fg</item>
+        <item name="android:textColorSecondary">@color/neutral_muted</item>
+        <item name="android:textColorHint">@color/neutral_muted</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="windowActionModeOverlay">true</item>
+        <item name="actionModeStyle">@style/Widget.MarkLite.ActionMode</item>
+        <item name="actionModeBackground">@color/neutral_surface</item>
+        <item name="actionMenuTextColor">@color/neutral_fg</item>
+    </style>
+
+    <style name="Theme.MarkLite.Viewer" parent="Theme.MarkLite" />
+
+    <style name="Widget.MarkLite.ActionMode" parent="Widget.AppCompat.ActionMode">
+        <item name="background">@color/neutral_surface</item>
+        <item name="titleTextStyle">@style/TextAppearance.MarkLite.ActionModeTitle</item>
+    </style>
+
+    <style name="TextAppearance.MarkLite.ActionModeTitle" parent="TextAppearance.AppCompat.Widget.ActionMode.Title">
+        <item name="android:textColor">@color/neutral_fg</item>
+    </style>
+
+    <style name="TextAppearance.MarkLite.Section" parent="TextAppearance.AppCompat.Body1">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/neutral_muted</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="TextAppearance.MarkLite.Label" parent="TextAppearance.AppCompat.Body1">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/neutral_fg</item>
+    </style>
+</resources>

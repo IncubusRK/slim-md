@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="neutral_bg">#FF121212</color>
+    <color name="neutral_surface">#FF1E1E1E</color>
+    <color name="neutral_fg">#FFE6E6E6</color>
+    <color name="neutral_muted">#FF9AA4B2</color>
+    <color name="neutral_accent">#FF6EA8FF</color>
+    <color name="neutral_on_accent">#FF0B1220</color>
+    <color name="neutral_border">#FF2A2E33</color>
+    <color name="neutral_ripple">#1FFFFFFF</color>
+
+    <color name="window_bg">#FF121212</color>
+</resources>

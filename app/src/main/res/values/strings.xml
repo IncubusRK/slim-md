@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MarkLite</string>
+
+    <!-- Intent filters -->
+    <string name="open_with_markdown">Open with MarkLite</string>
+    <string name="open_with_text">Open text with MarkLite</string>
+    <string name="share_to_marklite">Share to MarkLite</string>
+
+    <!-- Common -->
+    <string name="dialog_ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="remove">Remove</string>
+    <string name="reset">Reset</string>
+    <string name="retry">Try again</string>
+    <string name="action_back">Back</string>
+    <string name="untitled">Untitled</string>
+    <string name="shared_text_name">Shared text</string>
+
+    <!-- Recent documents -->
+    <string name="recents_empty_title">No documents yet</string>
+    <string name="recents_empty_text">Open a Markdown file to see it here.</string>
+    <string name="open_file">Open file</string>
+    <string name="recent_shared_text">Shared text</string>
+    <string name="content_desc_document">Document</string>
+    <string name="remove_recent_title">Remove from recents?</string>
+    <string name="remove_recent_message">“%1$s” will be removed from the list. The file itself is not deleted.</string>
+    <string name="menu_clear_recents">Clear list</string>
+    <string name="clear_recents_title">Clear recents?</string>
+    <string name="clear_recents_message">The list of recently opened files will be emptied. The files themselves are not deleted.</string>
+    <string name="clear">Clear</string>
+    <string name="empty_history_title">History is off</string>
+    <string name="empty_history_text">Turn history back on in Settings to see recently opened files here.</string>
+
+    <string name="file_unavailable_title">File is no longer available</string>
+    <string name="file_unavailable_message">It may have been deleted or access to it was revoked. Choose the file again or remove it from the list.</string>
+    <string name="choose_file">Choose file</string>
+    <string name="remove_from_list">Remove from list</string>
+    <string name="toast_removed">Removed</string>
+
+    <!-- Viewer menu and actions -->
+    <string name="menu_search">Search</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_about">About</string>
+    <string name="menu_more">More</string>
+    <string name="menu_rotate">Rotate</string>
+    <string name="menu_share">Share</string>
+    <string name="menu_copy_all">Copy all</string>
+    <string name="action_copy_markdown">Copy Markdown</string>
+    <string name="action_share_fragment">Share snippet</string>
+    <string name="share_chooser_title">Share document</string>
+
+    <!-- Search panel -->
+    <string name="search_hint">Find in document</string>
+    <string name="search_prev">Previous match</string>
+    <string name="search_next">Next match</string>
+    <string name="search_close">Close search</string>
+    <string name="search_counter">%1$d/%2$d</string>
+
+    <!-- Toasts -->
+    <string name="toast_no_selection">Nothing selected</string>
+    <string name="toast_copied">Copied</string>
+    <string name="toast_share_failed">Could not share the file</string>
+    <string name="share_image_failed">Could not share the image</string>
+    <string name="share_image_too_large">The image is too large to share</string>
+    <string name="toast_open_failed">Could not open the link</string>
+
+    <!-- Errors -->
+    <string name="error_title">Could not open the document</string>
+    <string name="error_unsupported">This type of document is not supported.</string>
+    <string name="error_read">The file could not be read.</string>
+    <string name="error_security">Access to the file was denied. Try opening it again.</string>
+    <string name="error_no_stream">The file could not be opened.</string>
+    <string name="error_too_large">The file is too large to open.</string>
+    <string name="error_write">Could not prepare the document for viewing.</string>
+    <string name="error_empty_uri">No document was provided.</string>
+    <string name="error_renderer_missing">The renderer assets are missing. Rebuild the app.</string>
+    <string name="error_render">The document could not be rendered.</string>
+    <string name="error_timeout">Rendering is taking too long.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="section_text">Text</string>
+    <string name="label_scheme">Color scheme</string>
+    <string name="label_brightness">Brightness</string>
+    <string name="label_font">Font</string>
+    <string name="label_text_size">Text size</string>
+    <string name="brightness_system">As in system</string>
+    <string name="brightness_light">Light</string>
+    <string name="brightness_dark">Dark</string>
+    <string name="font_sans">Sans</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_mono">Monospace</string>
+    <string name="font_preview">The quick brown fox jumps over the lazy dog 0123</string>
+    <string name="text_size_percent">%1$d%%</string>
+    <string name="settings_reset">Reset appearance settings</string>
+    <string name="settings_recent_section">Recent files</string>
+    <string name="history_enabled">Save history of opened files</string>
+    <string name="history_enabled_hint">Recently opened files appear on the main screen.</string>
+    <string name="history_disable_title">Clear recents and stop saving?</string>
+    <string name="history_disable_message">The current list will be cleared. The files themselves are not deleted.</string>
+    <string name="history_disable_confirm">Clear and turn off</string>
+    <string name="reset_confirm_title">Reset appearance?</string>
+    <string name="reset_confirm_message">Colour scheme, brightness, font and text size will return to defaults.</string>
+
+    <!-- About -->
+    <string name="about_title">About MarkLite</string>
+    <string name="about_description">A lightweight offline Markdown viewer.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_licenses">Rendering: remark/unified (MIT), DOMPurify (MPL-2.0/Apache-2.0), highlight.js (BSD-3-Clause), Mermaid (MIT), elkjs bundled with Mermaid (EPL-2.0, github.com/kieler/elkjs)\nIcons: Lucide (ISC)\nThemes: OpenCode (MIT)\nApp icon and illustration: generated for the project</string>
+    <string name="licenses_title">Licenses</string>
+    <string name="licenses_missing">The licenses file is missing from the app assets.</string>
+
+    <string name="loading_opening">Opening document…</string>
+    <string name="loading_rendering">Rendering…</string>
+</resources>
