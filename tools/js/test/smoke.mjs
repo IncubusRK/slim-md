@@ -107,7 +107,7 @@ check("tables are wrapped in a scroller", () => {
 check("mermaid becomes a lazy placeholder", () => {
   assert.equal(rendered.diagrams.length, 1);
   assert.equal(rendered.diagrams[0].trim(), "graph TD; A-->B;");
-  assert.match(html, /<div class="scroller diagram-wrap" data-diagram="0" data-o="\d+" data-e="\d+"><div class="diagram-pending">/);
+  assert.match(html, /<div class="diagram-wrap" data-diagram="0" data-o="\d+" data-e="\d+"><div class="scroller diagram-scroll"><div class="diagram-pending">/);
   assert.ok(!html.includes("graph TD"));
 });
 

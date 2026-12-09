@@ -84,6 +84,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -602,6 +603,20 @@ a[href^="#user-content-fnref"] {
   --fade-color: var(--surface);
 }
 
+/* Reserve a thin strip for the fullscreen button so it never covers nodes. */
+.diagram-wrap.diagram-rendered {
+  padding-top: 2.35em;
+}
+
+.diagram-scroll {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  --fade-color: var(--surface);
+}
+
 .diagram-hint {
   position: absolute;
   right: 0.5em;
@@ -642,25 +657,46 @@ a[href^="#user-content-fnref"] {
 
 .diagram-open {
   position: absolute;
-  top: 0.35em;
-  right: 0.35em;
+  top: 0.5em;
+  right: 0.5em;
   z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.2em;
-  height: 2.2em;
+  width: 1.75em;
+  height: 1.75em;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 0.5em;
-  background: var(--bg);
+  border-radius: 0.45em;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   color: var(--muted);
   opacity: 0.85;
+  transition: opacity 140ms ease, background-color 140ms ease;
 }
 
+.diagram-open:hover,
+.diagram-open:focus-visible,
 .diagram-open:active {
   opacity: 1;
-  color: var(--accent);
+  background: var(--surface);
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:active {
+  opacity: 0.7;
+}
+
+.overlay-bar button {
+  transition: opacity 120ms ease, background-color 120ms ease;
 }
 
 .diagram-error {

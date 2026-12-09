@@ -167,7 +167,7 @@ export function renderMarkdown(markdown, options = {}) {
         const index = diagrams.push(node.value) - 1;
         const pair = offsetPair(node);
         const properties = {
-          className: ["scroller", "diagram-wrap"],
+          className: ["diagram-wrap"],
           "data-diagram": index,
         };
         if (pair) {
@@ -182,8 +182,15 @@ export function renderMarkdown(markdown, options = {}) {
             {
               type: "element",
               tagName: "div",
-              properties: { className: ["diagram-pending"] },
-              children: [{ type: "text", value: "Диаграмма…" }],
+              properties: { className: ["scroller", "diagram-scroll"] },
+              children: [
+                {
+                  type: "element",
+                  tagName: "div",
+                  properties: { className: ["diagram-pending"] },
+                  children: [{ type: "text", value: "Диаграмма…" }],
+                },
+              ],
             },
           ],
         };

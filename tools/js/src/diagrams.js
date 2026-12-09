@@ -44,12 +44,17 @@ function clearHintTimer(wrap) {
   }
 }
 
+function scrollFor(wrap) {
+  return wrap.querySelector(":scope > .diagram-scroll") || wrap;
+}
+
 // Subtle "scrollable" affordance for diagrams that keep their natural width.
 function updateOverflowHint(wrap) {
+  const scroll = scrollFor(wrap);
   const wide =
     !wrap.classList.contains("diagram-fit") &&
-    wrap.scrollWidth > wrap.clientWidth + 1;
-  const existing = wrap.querySelector(".diagram-hint");
+    scroll.scrollWidth > scroll.clientWidth + 1;
+  const existing = wrap.querySelector(":scope > .diagram-hint");
 
   if (!wide) {
     if (existing) existing.remove();
@@ -67,7 +72,7 @@ function updateOverflowHint(wrap) {
 
   if (!wrap.__hintBound) {
     wrap.__hintBound = true;
-    wrap.addEventListener(
+    scroll.addEventListener(
       "scroll",
       () => {
         wrap.__hintUsed = true;
@@ -119,6 +124,8 @@ function normalizeSvg(svgEl, wrap) {
 }
 
 function addOpenButton(wrap, n) {
+  const previous = wrap.querySelector(":scope > .diagram-open");
+  if (previous) previous.remove();
   const button = document.createElement("button");
   button.type = "button";
   button.className = "diagram-open";
@@ -160,7 +167,13 @@ export function createDiagramController({
     const code = document.createElement("code");
     code.textContent = sources[n] || "";
     pre.appendChild(code);
-    wrap.replaceChildren(message, pre);
+    const scroll = scrollFor(wrap);
+    scroll.replaceChildren(message, pre);
+    const button = wrap.querySelector(":scope > .diagram-open");
+    if (button) button.remove();
+    const hint = wrap.querySelector(":scope > .diagram-hint");
+    if (hint) hint.remove();
+    clearHintTimer(wrap);
     wrap.classList.remove("diagram-rendered");
     wrap.classList.add("diagram-error");
     states.set(n, "error");
@@ -185,9 +198,10 @@ export function createDiagramController({
       }
       const myGeneration = generation;
       states.set(n, "rendering");
-      const placeholder = wrap.querySelector(".diagram-pending");
+      const scroll = scrollFor(wrap);
+      const placeholder = scroll.querySelector(".diagram-pending");
       if (placeholder) placeholder.textContent = "Диаграмма…";
-      const oldScrollLeft = wrap.scrollLeft;
+      const oldScrollLeft = scroll.scrollLeft;
 
       try {
         const id = "mmd-" + n + "-" + ++seq;
@@ -201,11 +215,11 @@ export function createDiagramController({
         if (!svgEl) throw new Error("пустой SVG");
 
         normalizeSvg(svgEl, wrap);
-        wrap.replaceChildren(holder);
+        scroll.replaceChildren(holder);
         addOpenButton(wrap, n);
         applyFit(wrap);
         updateOverflowHint(wrap);
-        wrap.scrollLeft = oldScrollLeft;
+        scroll.scrollLeft = oldScrollLeft;
         states.set(n, "done");
         if (onLayoutChange) onLayoutChange(wrap);
         return true;
@@ -321,7 +335,21 @@ export function createDiagramController({
   );
 
   root.addEventListener("click", (event) => {
-    const wrap = event.target.closest && event.target.closest(".diagram-wrap");
+    const target = event.target;
+    if (!target || typeof target.closest !== "function") return;
+
+    const button = target.closest(".diagram-open");
+    if (button) {
+      const wrap = button.closest(".diagram-wrap");
+      const n = wrap ? Number(wrap.dataset.diagram) : NaN;
+      pointer = null;
+      if (Number.isFinite(n) && states.get(n) === "done") openOverlay(n);
+      return;
+    }
+
+    const scroll = target.closest(".diagram-scroll");
+    if (!scroll) return;
+    const wrap = scroll.closest(".diagram-wrap");
     if (!wrap) return;
     const n = Number(wrap.dataset.diagram);
     if (!Number.isFinite(n)) return;
