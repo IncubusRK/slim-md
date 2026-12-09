@@ -1,4 +1,4 @@
-package com.marklite.viewer
+package com.strofa.viewer
 
 import android.app.Activity
 import android.content.Context

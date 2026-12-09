@@ -58,29 +58,29 @@
 
         <ImageButton
             android:id="@+id/search_prev"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/search_prev"
-            android:padding="8dp"
+            android:padding="12dp"
             android:src="@drawable/ic_ml_chevron_up" />
 
         <ImageButton
             android:id="@+id/search_next"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/search_next"
-            android:padding="8dp"
+            android:padding="12dp"
             android:src="@drawable/ic_ml_chevron_down" />
 
         <ImageButton
             android:id="@+id/search_close"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/search_close"
-            android:padding="8dp"
+            android:padding="12dp"
             android:src="@drawable/ic_ml_close" />
     </LinearLayout>
 
@@ -89,7 +89,7 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <com.marklite.viewer.MarkdownWebView
+        <com.strofa.viewer.MarkdownWebView
             android:id="@+id/webview"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />

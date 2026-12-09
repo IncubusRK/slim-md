@@ -1,4 +1,4 @@
-package com.marklite.viewer
+package com.strofa.viewer
 
 import android.content.Context
 import android.graphics.Color
@@ -55,9 +55,16 @@ data class Palette(
     val tableHead: Int get() = colors.tableHead
 
     val isLight: Boolean = ColorUtils.calculateLuminance(colors.bg) > 0.5
-    val onAccent: Int = contrastOn(colors.accent)
+    val onAccent: Int = bestAccentText(colors)
     val onSurface: Int = contrastOn(colors.surface)
     val ripple: Int = withAlpha(colors.fg, 0x1E)
+}
+
+/** Picks whichever of the variant's text/background colours contrasts most with the accent. */
+fun bestAccentText(colors: SchemeColors): Int {
+    val fgContrast = ColorUtils.calculateContrast(colors.fg, colors.accent)
+    val bgContrast = ColorUtils.calculateContrast(colors.bg, colors.accent)
+    return if (bgContrast > fgContrast) colors.bg else colors.fg
 }
 
 fun withAlpha(color: Int, alpha: Int): Int = ColorUtils.setAlphaComponent(color, alpha)

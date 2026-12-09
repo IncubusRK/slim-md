@@ -3,7 +3,7 @@
 //
 //   node tools/theme/gen-themes.mjs            # regenerate committed asset
 //
-// Theme tokens are mapped to MarkLite's palette schema. Run after changing the
+// Theme tokens are mapped to Strofa's palette schema. Run after changing the
 // list below; the output is committed, the app never fetches anything at runtime.
 
 import { writeFile, mkdir } from "node:fs/promises";
@@ -91,6 +91,16 @@ function contrast(a, b) {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
+/** Push `color` toward black (light bg) or white (dark bg) until it reaches `target` contrast. */
+function ensureContrast(color, bg, target) {
+  const ink = luminance(bg) > 0.5 ? "#000000" : "#ffffff";
+  let current = color;
+  for (let i = 0; i < 24 && contrast(current, bg) < target; i++) {
+    current = mix(current, ink, 0.9);
+  }
+  return current;
+}
+
 function buildVariant(theme, defs, variant) {
   const get = (...keys) => {
     for (const key of keys) {
@@ -114,9 +124,9 @@ function buildVariant(theme, defs, variant) {
   const tokens = {
     bg,
     surface,
-    fg,
-    muted: muted ?? mix(fg, bg, 0.6),
-    accent: accent ?? fg,
+    fg: ensureContrast(fg, bg, 4.6),
+    muted: ensureContrast(muted ?? mix(fg, bg, 0.6), bg, 4.0),
+    accent: ensureContrast(accent ?? fg, bg, 4.5),
     border: border ? mix(border, bg, variant === "dark" ? 0.45 : 0.7) : mix(fg, bg, 0.2),
     codeBg: element ?? surface,
     tableHead: element ?? surface,
@@ -135,7 +145,10 @@ function buildVariant(theme, defs, variant) {
     },
   };
 
-  const ratio = contrast(fg, bg);
+  const ratio = contrast(tokens.fg, bg);
+  for (const [key, value] of Object.entries(tokens.hljs)) {
+    tokens.hljs[key] = ensureContrast(value, bg, key === "comment" ? 3.0 : 3.5);
+  }
   const looksLight = luminance(bg) > 0.5;
   if (looksLight !== (variant === "light")) {
     throw new Error(`${variant}: background ${bg} does not match the brightness`);

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MarkLite" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.Strofa" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="colorPrimary">@color/neutral_surface</item>
         <item name="colorPrimaryDark">@color/window_bg</item>
         <item name="colorAccent">@color/neutral_accent</item>
@@ -14,23 +14,23 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="windowActionModeOverlay">true</item>
-        <item name="actionModeStyle">@style/Widget.MarkLite.ActionMode</item>
+        <item name="actionModeStyle">@style/Widget.Strofa.ActionMode</item>
         <item name="actionModeBackground">@color/neutral_surface</item>
         <item name="actionMenuTextColor">@color/neutral_fg</item>
     </style>
 
-    <style name="Theme.MarkLite.Viewer" parent="Theme.MarkLite" />
+    <style name="Theme.Strofa.Viewer" parent="Theme.Strofa" />
 
-    <style name="Widget.MarkLite.ActionMode" parent="Widget.AppCompat.ActionMode">
+    <style name="Widget.Strofa.ActionMode" parent="Widget.AppCompat.ActionMode">
         <item name="background">@color/neutral_surface</item>
-        <item name="titleTextStyle">@style/TextAppearance.MarkLite.ActionModeTitle</item>
+        <item name="titleTextStyle">@style/TextAppearance.Strofa.ActionModeTitle</item>
     </style>
 
-    <style name="TextAppearance.MarkLite.ActionModeTitle" parent="TextAppearance.AppCompat.Widget.ActionMode.Title">
+    <style name="TextAppearance.Strofa.ActionModeTitle" parent="TextAppearance.AppCompat.Widget.ActionMode.Title">
         <item name="android:textColor">@color/neutral_fg</item>
     </style>
 
-    <style name="TextAppearance.MarkLite.Section" parent="TextAppearance.AppCompat.Body1">
+    <style name="TextAppearance.Strofa.Section" parent="TextAppearance.AppCompat.Body1">
         <item name="android:textSize">13sp</item>
         <item name="android:textColor">@color/neutral_muted</item>
         <item name="android:textStyle">bold</item>
@@ -38,7 +38,7 @@
         <item name="android:textAllCaps">true</item>
     </style>
 
-    <style name="TextAppearance.MarkLite.Label" parent="TextAppearance.AppCompat.Body1">
+    <style name="TextAppearance.Strofa.Label" parent="TextAppearance.AppCompat.Body1">
         <item name="android:textSize">15sp</item>
         <item name="android:textColor">@color/neutral_fg</item>
     </style>

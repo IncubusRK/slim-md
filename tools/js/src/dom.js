@@ -13,7 +13,7 @@ export function postMessage(payload) {
     native.postMessage(JSON.stringify(payload));
     return true;
   } catch (err) {
-    console.warn("[MarkLite] Native.postMessage failed", err);
+    console.warn("[Strofa] Native.postMessage failed", err);
     return false;
   }
 }
@@ -37,7 +37,7 @@ export function openExternal(url) {
       native.openExternal(url);
       return;
     } catch (err) {
-      console.warn("[MarkLite] Native.openExternal failed", err);
+      console.warn("[Strofa] Native.openExternal failed", err);
     }
   }
   try {
@@ -65,14 +65,14 @@ export function savePng(fileName, dataUrl) {
     try {
       return Boolean(native.savePng(fileName, dataUrl));
     } catch (err) {
-      console.warn("[MarkLite] Native.savePng failed", err);
+      console.warn("[Strofa] Native.savePng failed", err);
     }
   }
   try {
     downloadDataUrl(dataUrl, fileName);
     return true;
   } catch (err) {
-    console.warn("[MarkLite] download failed", err);
+    console.warn("[Strofa] download failed", err);
     return false;
   }
 }
@@ -145,7 +145,7 @@ export function shareImage(src, alt) {
       const result = native.shareImage(value, String(alt == null ? "" : alt));
       return result === undefined || result === null ? true : Boolean(result);
     } catch (err) {
-      console.warn("[MarkLite] Native.shareImage failed", err);
+      console.warn("[Strofa] Native.shareImage failed", err);
     }
   }
   if (/^(?:data:|blob:)/i.test(value)) {
@@ -153,7 +153,7 @@ export function shareImage(src, alt) {
       downloadDataUrl(value, imageFileName(value, alt));
       return true;
     } catch (err) {
-      console.warn("[MarkLite] image download failed", err);
+      console.warn("[Strofa] image download failed", err);
     }
   }
   return false;

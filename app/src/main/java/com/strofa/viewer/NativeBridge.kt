@@ -1,4 +1,4 @@
-package com.marklite.viewer
+package com.strofa.viewer
 
 import android.content.Context
 import android.net.Uri
@@ -48,28 +48,43 @@ class NativeBridge(
     @JavascriptInterface
     fun savePng(fileName: String?, dataUrl: String?): Boolean {
         if (dataUrl == null) return false
+        if (dataUrl.length > MAX_SAVE_PNG_CHARS) {
+            fail(R.string.share_image_too_large)
+            return false
+        }
         val comma = dataUrl.indexOf(',')
         if (comma <= 0) return false
         val meta = dataUrl.substring(0, comma)
-        if (!meta.startsWith("data:image/") || !meta.contains("base64", ignoreCase = true)) {
-            return false
-        }
+        if (!meta.startsWith("data:", ignoreCase = true)) return false
+        val mime = meta.substring(5).substringBefore(';').trim().lowercase(Locale.ROOT)
+        if (mime != "image/png") return false
+        if (!meta.contains("base64", ignoreCase = true)) return false
         val payload = dataUrl.substring(comma + 1)
-        val bytes = try {
-            Base64.decode(payload, Base64.DEFAULT)
-        } catch (e: IllegalArgumentException) {
+        if (payload.isEmpty()) return false
+        // Rough decoded size before allocating the byte array.
+        if (payload.length.toLong() * 3L / 4L > MAX_SAVE_PNG_BYTES) {
+            fail(R.string.share_image_too_large)
             return false
         }
-        if (bytes.isEmpty()) return false
-        val dir = sharedDir() ?: return false
-        val target = File(dir, sanitizePngName(fileName))
-        return try {
-            target.writeBytes(bytes)
-            mainHandler.post { onShareFile(target, "image/png") }
-            true
-        } catch (e: IOException) {
-            false
-        }
+
+        val targetName = sanitizePngName(fileName)
+        Thread({
+            try {
+                val bytes = Base64.decode(payload, Base64.DEFAULT)
+                if (bytes.isEmpty()) throw IOException("Empty PNG")
+                if (bytes.size > MAX_SAVE_PNG_BYTES) throw TooLargeImageException()
+                val target = prepareTarget(targetName)
+                target.writeBytes(bytes)
+                mainHandler.post { onShareFile(target, "image/png") }
+            } catch (e: TooLargeImageException) {
+                Log.w(TAG, "savePng: image too large", e)
+                fail(R.string.share_image_too_large)
+            } catch (e: Exception) {
+                Log.w(TAG, "savePng failed", e)
+                fail(R.string.share_image_failed)
+            }
+        }, "ml-save-png").start()
+        return true
     }
 
     /**
@@ -89,10 +104,14 @@ class NativeBridge(
                 startImageJob { saveDataImage(value, label) }
                 true
             }
-            value.startsWith("http://", ignoreCase = true) ||
-                value.startsWith("https://", ignoreCase = true) -> {
+            value.startsWith("https://", ignoreCase = true) -> {
                 startImageJob { downloadAndShare(value, label) }
                 true
+            }
+            value.startsWith("http://", ignoreCase = true) -> {
+                // Cleartext is disabled app-wide; fail fast instead of hanging on a blocked socket.
+                fail(R.string.share_image_failed)
+                false
             }
             value.startsWith("content://", ignoreCase = true) ||
                 value.startsWith("file://", ignoreCase = true) -> {
@@ -107,8 +126,8 @@ class NativeBridge(
     fun openExternal(url: String?) {
         val value = url?.trim().orEmpty()
         if (value.isEmpty()) return
-        val lower = value.lowercase(Locale.ROOT)
-        if (!lower.startsWith("http://") && !lower.startsWith("https://")) return
+        val scheme = value.substringBefore(':').lowercase(Locale.ROOT)
+        if (scheme != "http" && scheme != "https" && scheme != "mailto" && scheme != "tel") return
         mainHandler.post { onOpenExternal(value) }
     }
 
@@ -316,9 +335,11 @@ class NativeBridge(
     companion object {
         private const val TAG = "NativeBridge"
         private const val MAX_IMAGE_BYTES = 30L * 1024 * 1024
+        private const val MAX_SAVE_PNG_CHARS = 32L * 1024 * 1024
+        private const val MAX_SAVE_PNG_BYTES = 24L * 1024 * 1024
         private const val NETWORK_TIMEOUT_MS = 15_000
         private const val MAX_NAME_LENGTH = 100
-        private const val DEFAULT_USER_AGENT = "Mozilla/5.0 (Linux; Android) MarkLite"
+        private const val DEFAULT_USER_AGENT = "Mozilla/5.0 (Linux; Android) Strofa"
 
         fun sanitizePngName(fileName: String?): String {
             val safe = FileNames.sanitize(fileName, "diagram.png", ".png")

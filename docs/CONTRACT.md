@@ -1,7 +1,7 @@
-# MarkLite — контракт между нативной частью и WebView-рендерером
+# Strofa — контракт между нативной частью и WebView-рендерером
 
 Этот файл фиксирует интерфейсы. Менять сигнатуры можно только синхронно с обеих сторон
-(нативный слой — `app/src/main/java/com/marklite/viewer/`, рендерер — `tools/js/src/`,
+(нативный слой — `app/src/main/java/com/Strofa/viewer/`, рендерер — `tools/js/src/`,
 `app/src/main/assets/viewer/`).
 
 ## Как всё связано

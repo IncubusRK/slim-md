@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MarkLite</string>
+    <string name="app_name">Strofa</string>
 
     <!-- Intent filters -->
-    <string name="open_with_markdown">Открыть в MarkLite</string>
-    <string name="open_with_text">Открыть текст в MarkLite</string>
-    <string name="share_to_marklite">Поделиться в MarkLite</string>
+    <string name="open_with_markdown">Открыть в Strofa</string>
+    <string name="open_with_text">Открыть текст в Strofa</string>
+    <string name="share_to_strofa">Поделиться в Strofa</string>
 
     <!-- Common -->
     <string name="dialog_ok">ОК</string>
@@ -59,6 +59,7 @@
 
     <!-- Toasts -->
     <string name="toast_no_selection">Нет выделения</string>
+    <string name="text_too_large">Текст слишком большой для буфера обмена</string>
     <string name="toast_copied">Скопировано</string>
     <string name="toast_share_failed">Не удалось поделиться файлом</string>
     <string name="share_image_failed">Не удалось поделиться изображением</string>

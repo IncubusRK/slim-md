@@ -8,6 +8,11 @@ import assert from "node:assert/strict";
 
 import { renderMarkdown } from "../src/pipeline.js";
 import { alignOffset, trimBlankLines } from "../src/align.js";
+import {
+  computePngSize,
+  PNG_MAX_PIXELS,
+  PNG_MAX_SIDE,
+} from "../src/png.js";
 
 let passed = 0;
 
@@ -167,6 +172,53 @@ check("alignOffset handles CRLF", () => {
 check("trimBlankLines strips empty boundary lines only", () => {
   assert.equal(trimBlankLines("\n\n  text  \n\n"), "  text  ");
   assert.equal(trimBlankLines("one\ntwo\n"), "one\ntwo");
+});
+
+// ------------------------------------------------------------------ PNG cap
+
+check("PNG export uses 3x for normal diagrams", () => {
+  const size = computePngSize(1000, 500);
+  assert.equal(size.pxWidth, 3000);
+  assert.equal(size.pxHeight, 1500);
+});
+
+check("PNG export never exceeds side/pixel limits", () => {
+  for (const [w, h] of [
+    [4000, 4000],
+    [100000, 100],
+    [8000, 8000],
+    [12345, 678],
+  ]) {
+    const size = computePngSize(w, h);
+    assert.ok(size.pxWidth <= PNG_MAX_SIDE, `width ${w}x${h}`);
+    assert.ok(size.pxHeight <= PNG_MAX_SIDE, `height ${w}x${h}`);
+    assert.ok(size.pxWidth * size.pxHeight <= PNG_MAX_PIXELS, `area ${w}x${h}`);
+  }
+});
+
+check("PNG export rejects huge diagrams instead of exceeding limits", () => {
+  for (const [w, h] of [
+    [100000, 100000],
+    [1e9, 1e9],
+    [2000000, 10],
+  ]) {
+    assert.throws(
+      () => computePngSize(w, h),
+      (err) => err.tooLarge === true,
+      `${w}x${h}`,
+    );
+  }
+});
+
+check("PNG export rejects invalid dimensions", () => {
+  for (const [w, h] of [
+    [0, 100],
+    [NaN, 100],
+    [Infinity, 100],
+    [-5, 100],
+  ]) {
+    assert.throws(() => computePngSize(w, h));
+  }
 });
 
 console.log(`\n${passed} checks passed`);

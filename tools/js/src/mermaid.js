@@ -90,7 +90,7 @@ export function configureMermaid() {
     try {
       ensureConfig();
     } catch (err) {
-      console.warn("[MarkLite] mermaid.initialize failed", err);
+      console.warn("[Strofa] mermaid.initialize failed", err);
       return false;
     }
   }

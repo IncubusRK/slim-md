@@ -14,12 +14,12 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.marklite.viewer"
+    namespace = "com.strofa.viewer"
     compileSdk = 36
     buildToolsVersion = "36.0.0"
 
     defaultConfig {
-        applicationId = "com.marklite.viewer"
+        applicationId = "com.strofa.viewer"
         minSdk = 31
         targetSdk = 36
         versionCode = 1

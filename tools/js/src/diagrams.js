@@ -224,7 +224,7 @@ export function createDiagramController({
         if (onLayoutChange) onLayoutChange(wrap);
         return true;
       } catch (err) {
-        console.warn("[MarkLite] mermaid render failed", n, err);
+        console.warn("[Strofa] mermaid render failed", n, err);
         if (myGeneration === generation) showError(n, wrap, err);
         return false;
       }
@@ -302,8 +302,14 @@ export function createDiagramController({
       if (!ok && notify) notify("Не удалось сохранить PNG");
       return ok;
     } catch (err) {
-      console.warn("[MarkLite] PNG export failed", err);
-      if (notify) notify("Не удалось экспортировать PNG");
+      console.warn("[Strofa] PNG export failed", err);
+      if (notify) {
+        notify(
+          err && err.tooLarge
+            ? "Диаграмма слишком большая для PNG"
+            : "Не удалось экспортировать PNG",
+        );
+      }
       return false;
     }
   }
@@ -363,22 +369,21 @@ export function createDiagramController({
     }
   });
 
-  window.addEventListener(
-    "resize",
-    () => {
-      root
-        .querySelectorAll(".diagram-wrap.diagram-rendered")
-        .forEach((wrap) => {
-          applyFit(wrap);
-          updateOverflowHint(wrap);
-        });
-      if (onLayoutChange) onLayoutChange(null);
-    },
-    { passive: true },
-  );
+  function refitAll() {
+    root
+      .querySelectorAll(".diagram-wrap.diagram-rendered")
+      .forEach((wrap) => {
+        applyFit(wrap);
+        updateOverflowHint(wrap);
+      });
+    if (onLayoutChange) onLayoutChange(null);
+  }
+
+  window.addEventListener("resize", refitAll, { passive: true });
 
   const api = {
     setSources,
+    refitAll,
     observeVisible,
     render,
     ensure,

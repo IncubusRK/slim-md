@@ -10,7 +10,7 @@ $ErrorActionPreference = "Continue"
 $root = Split-Path -Parent $PSScriptRoot
 $sdk = Join-Path $env:LOCALAPPDATA "Android\Sdk"
 $adb = Join-Path $sdk "platform-tools\adb.exe"
-$pkg = "com.marklite.viewer"
+$pkg = "com.Strofa.viewer"
 $remoteDir = "/sdcard/Download/ml-sample"
 $shots = Join-Path $root "screenshots"
 New-Item -ItemType Directory -Force -Path $shots | Out-Null

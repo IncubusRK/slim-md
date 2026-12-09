@@ -129,7 +129,7 @@ export function highlightCodeElement(codeEl) {
     codeEl.dataset.lang = match[1].toLowerCase();
     return true;
   } catch (err) {
-    console.warn("[MarkLite] highlight failed", lang, err);
+    console.warn("[Strofa] highlight failed", lang, err);
     return false;
   }
 }

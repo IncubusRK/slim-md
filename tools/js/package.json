@@ -1,5 +1,5 @@
 {
-  "name": "marklite-tools",
+  "name": "Strofa-tools",
   "private": true,
   "type": "module",
   "description": "Vendoring and bundling of the in-WebView Markdown renderer",

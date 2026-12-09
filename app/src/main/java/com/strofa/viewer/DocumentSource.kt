@@ -1,4 +1,4 @@
-package com.marklite.viewer
+package com.strofa.viewer
 
 import android.content.Context
 import android.content.Intent
@@ -11,6 +11,8 @@ class DocumentException(
     message: String,
     /** True when the cause was a revoked permission / denied access. */
     val security: Boolean = false,
+    /** True when the document disappeared (e.g. deleted local file). */
+    val missing: Boolean = false,
 ) : Exception(message)
 
 /** A document the user asked to open, before it has been copied into the cache. */
@@ -72,8 +74,8 @@ object MimeTypes {
 
 object DocumentSourceFactory {
 
-    const val EXTRA_URI = "com.marklite.viewer.extra.URI"
-    const val EXTRA_NAME = "com.marklite.viewer.extra.NAME"
+    const val EXTRA_URI = "com.strofa.viewer.extra.URI"
+    const val EXTRA_NAME = "com.strofa.viewer.extra.NAME"
 
     /** Returns null when the intent does not carry a document. */
     fun fromIntent(context: Context, intent: Intent?): DocumentSource? {

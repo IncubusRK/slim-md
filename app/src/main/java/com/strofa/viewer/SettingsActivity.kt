@@ -1,4 +1,4 @@
-package com.marklite.viewer
+package com.strofa.viewer
 
 import android.content.res.ColorStateList
 import android.graphics.Color

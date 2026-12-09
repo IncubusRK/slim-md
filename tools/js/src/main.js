@@ -1,4 +1,4 @@
-// MarkLite WebView renderer entry point: boot, rendering, ML API.
+// Strofa WebView renderer entry point: boot, rendering, ML API.
 
 import DOMPurify from "dompurify";
 
@@ -8,8 +8,11 @@ import {
   applyFont,
   currentAppearance,
   defaultScheme,
+  getFont,
   getTokens,
   loadThemes,
+  normalizeFont,
+  resolveAppearance,
   systemBrightness,
 } from "./appearance.js";
 import { highlightAll } from "./highlight.js";
@@ -35,6 +38,7 @@ const SKELETON_DELAY_MS = 120;
 const DEFAULT_CFG = {
   docsUrl: "",
   name: "",
+  docId: "",
   scheme: "",
   brightness: "",
   font: "sans",
@@ -103,6 +107,15 @@ const SANITIZE_OPTIONS = {
   ALLOW_DATA_ATTR: true,
 };
 
+function postDocEvent(payload) {
+  const docId = state.cfg && state.cfg.docId;
+  const message =
+    docId !== undefined && docId !== null && docId !== ""
+      ? { ...payload, docId }
+      : payload;
+  postMessage(message);
+}
+
 const root = document.getElementById("content");
 const state = {
   source: "",
@@ -121,6 +134,37 @@ const search = createSearch({ root });
 let diagrams = null;
 let overlay = null;
 let appearanceQueue = Promise.resolve();
+
+let lastPosition = null;
+let positionCaptureTimer = 0;
+let resizeRestoreTimer = 0;
+let fontLayoutTimer = 0;
+let lastViewportWidth = window.innerWidth;
+
+function scheduleFontLayoutRefresh() {
+  if (!diagrams) return;
+  clearTimeout(fontLayoutTimer);
+  fontLayoutTimer = setTimeout(() => {
+    if (!state.rendered || state.booting) return;
+    diagrams.refitAll();
+    scrollers.refresh();
+  }, 120);
+}
+
+function captureLastPosition() {
+  if (!state.rendered || state.booting) return;
+  if (document.getElementById("skeleton")) return;
+  if (overlay && overlay.isOpen()) return;
+  lastPosition = getPosition(root);
+}
+
+function schedulePositionCapture() {
+  if (positionCaptureTimer) return;
+  positionCaptureTimer = setTimeout(() => {
+    positionCaptureTimer = 0;
+    captureLastPosition();
+  }, 150);
+}
 
 // Paint-neutral palette chosen synchronously from the system brightness, so a
 // dark document does not flash white while themes.json is being fetched.
@@ -214,7 +258,7 @@ function queueDiagramRefresh(position, scrolls) {
       if (position) restorePosition(root, position);
     })
     .catch((err) => {
-      console.warn("[MarkLite] diagram refresh failed", err);
+      console.warn("[Strofa] diagram refresh failed", err);
     });
   return appearanceQueue;
 }
@@ -254,7 +298,9 @@ function handleLinkClick(event) {
     scrollToAnchor(href);
     return;
   }
-  if (/^(?:https?|mailto|tel):/i.test(href)) {
+  if (/^https?:/i.test(href) || /^(?:mailto|tel):/i.test(href)) {
+    // mailto:/tel: are passed to the native bridge as-is; the native side is
+    // responsible for launching the intent.
     event.preventDefault();
     openExternal(href);
     return;
@@ -411,7 +457,7 @@ function pickTitle(headings) {
   const heading = headings.find((item) => item.level === 1) || headings[0];
   if (heading && heading.text) return heading.text.trim();
   const name = (state.cfg.name || "").replace(/\.(md|markdown|mdown)$/i, "");
-  return name || "MarkLite";
+  return name || "Strofa";
 }
 
 function renderErrorBlock(message) {
@@ -444,6 +490,7 @@ async function boot(userCfg = {}) {
   if (!initialized) init();
   if (state.booting) return { ok: false, ms: 0, diagrams: 0, warnings: ["boot already running"] };
   state.booting = true;
+  state.rendered = false;
   const started = performance.now();
   const loading = createLoadingSkeleton(root, SKELETON_DELAY_MS);
   loading.schedule();
@@ -501,15 +548,17 @@ async function boot(userCfg = {}) {
     diagrams.observeVisible();
 
     state.rendered = true;
+    lastPosition = getPosition(root);
+    lastViewportWidth = window.innerWidth;
 
     const title = pickTitle(result.headings);
-    postMessage({ type: "title", title });
+    postDocEvent({ type: "title", title });
 
     const ms = Math.round(performance.now() - started);
-    postMessage({ type: "rendered", ms, diagrams: result.diagrams.length });
+    postDocEvent({ type: "rendered", ms, diagrams: result.diagrams.length });
     if (!isNative()) {
       console.info(
-        "[MarkLite] rendered",
+        "[Strofa] rendered",
         ms + "ms",
         result.diagrams.length + " diagram(s)",
         scheme + "/" + brightness,
@@ -523,14 +572,14 @@ async function boot(userCfg = {}) {
     };
   } catch (err) {
     const message = err && err.message ? err.message : String(err);
-    console.warn("[MarkLite] boot failed", err);
+    console.warn("[Strofa] boot failed", err);
     state.rendered = false;
     state.source = "";
     if (diagrams) diagrams.setSources([]);
     await loading.hide();
     renderErrorBlock(message);
     const ms = Math.round(performance.now() - started);
-    postMessage({ type: "error", message });
+    postDocEvent({ type: "error", message });
     return { ok: false, ms, diagrams: 0, warnings: [message] };
   } finally {
     loading.destroy();
@@ -539,17 +588,25 @@ async function boot(userCfg = {}) {
 }
 
 function setAppearance(schemeId, brightness) {
-  const resolved = applyAppearance(
-    schemeId || currentAppearance().id,
-    brightness || currentAppearance().brightness,
+  const current = currentAppearance();
+  const target = resolveAppearance(
+    schemeId || current.id,
+    brightness || current.brightness,
   );
+  if (
+    target.id === current.id &&
+    target.brightness === current.brightness
+  ) {
+    return target;
+  }
+  applyAppearance(target.id, target.brightness);
   if (diagrams && state.rendered) {
     // Scheme colors do not change layout; capture the position as a safety net
     // for slightly different diagram sizes and restore it after re-rendering.
     const position = getPosition(root);
     queueDiagramRefresh(position, snapshotScrollers());
   }
-  return resolved;
+  return target;
 }
 
 function setTheme(brightness) {
@@ -557,10 +614,12 @@ function setTheme(brightness) {
 }
 
 function setFont(family) {
+  const next = normalizeFont(family);
+  if (next === getFont()) return next;
   const hasDiagrams = Boolean(diagrams && state.rendered);
   const position = getPosition(root);
   const scrolls = snapshotScrollers();
-  const applied = applyFont(family);
+  const applied = applyFont(next);
   // Font metrics change the layout immediately; keep the anchored content in
   // place right away, then again after diagram re-rendering.
   void document.documentElement.offsetHeight;
@@ -605,7 +664,9 @@ const ML = {
     setFont(family);
   },
   setFontScale(scale, focusY) {
-    return setFontScale(root, scale, focusY);
+    const applied = setFontScale(root, scale, focusY);
+    scheduleFontLayoutRefresh();
+    return applied;
   },
   getFontScale() {
     return getFontScale();
@@ -689,12 +750,32 @@ function init() {
   document.addEventListener("error", handleImageError, true);
   document.addEventListener("load", handleImageLoaded, true);
 
+  window.addEventListener("scroll", schedulePositionCapture, {
+    passive: true,
+  });
+  window.addEventListener(
+    "resize",
+    () => {
+      clearTimeout(resizeRestoreTimer);
+      resizeRestoreTimer = setTimeout(() => {
+        const width = window.innerWidth;
+        if (Math.abs(width - lastViewportWidth) <= 24) return;
+        lastViewportWidth = width;
+        if (!state.rendered || state.booting) return;
+        if (overlay && overlay.isOpen()) return;
+        if (!lastPosition) return;
+        restorePosition(root, lastPosition);
+      }, 120);
+    },
+    { passive: true },
+  );
+
   postMessage({ type: "ready" });
 
   if (!isNative()) {
     // Debug mode in a normal browser: boot with a sensible default config.
     const cfg = debugConfig();
-    boot(cfg).catch((err) => console.error("[MarkLite] debug boot failed", err));
+    boot(cfg).catch((err) => console.error("[Strofa] debug boot failed", err));
   }
 }
 
@@ -709,4 +790,4 @@ if (document.readyState === "loading") {
 }
 
 // Keep the exported helper reachable for debugging from the console.
-window.__MarkLite = { state, getTokens };
+window.__Strofa = { state, getTokens };

@@ -1,4 +1,4 @@
-package com.marklite.viewer
+package com.strofa.viewer
 
 import android.content.Context
 import android.content.Intent
@@ -52,7 +52,12 @@ class RecentsStore(context: Context) {
         if (!Prefs.get(appContext).historyEnabled) return
         val updated = items().filterNot { it.uri == uri }.toMutableList()
         updated.add(0, Recent(uri, name.ifBlank { uri }, System.currentTimeMillis(), isText, path))
-        save(updated.take(MAX_ITEMS))
+        val kept = updated.take(MAX_ITEMS)
+        updated.drop(MAX_ITEMS).forEach { evicted ->
+            // Do not keep stale persistable grants for entries pushed out of the list.
+            releaseForItem(evicted)
+        }
+        save(kept)
     }
 
     fun remove(uri: String) {
@@ -64,12 +69,16 @@ class RecentsStore(context: Context) {
     /** Forgets the list and releases persisted read/write grants for content:// entries. */
     fun clear() {
         for (item in items()) {
-            val uri = runCatching { Uri.parse(item.uri) }.getOrNull() ?: continue
-            if (uri.scheme == "content") {
-                releasePersisted(uri)
-            }
+            releaseForItem(item)
         }
         sp.edit().remove(KEY_ITEMS).apply()
+    }
+
+    private fun releaseForItem(item: Recent) {
+        val uri = runCatching { Uri.parse(item.uri) }.getOrNull() ?: return
+        if (uri.scheme == "content") {
+            releasePersisted(uri)
+        }
     }
 
     private fun releasePersisted(uri: Uri) {
@@ -104,7 +113,7 @@ class RecentsStore(context: Context) {
     }
 
     companion object {
-        private const val PREFS_NAME = "marklite_recents"
+        private const val PREFS_NAME = "Strofa_recents"
         private const val KEY_ITEMS = "items"
         private const val MAX_ITEMS = 20
     }

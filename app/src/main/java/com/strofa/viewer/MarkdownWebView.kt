@@ -1,4 +1,4 @@
-package com.marklite.viewer
+package com.strofa.viewer
 
 import android.content.Context
 import android.graphics.Color
@@ -125,8 +125,8 @@ class MarkdownWebView @JvmOverloads constructor(
  */
 class MarkdownWebViewClient(
     private val loader: WebViewAssetLoader,
-    private val onPageFinished: () -> Unit,
-    private val onPageError: (String?) -> Unit,
+    private val onPageFinished: (String?) -> Unit,
+    private val onPageError: (String?, String?) -> Unit,
     private val onExternalUrl: (String) -> Unit,
 ) : WebViewClient() {
 
@@ -148,12 +148,12 @@ class MarkdownWebViewClient(
     }
 
     override fun onPageFinished(view: WebView, url: String?) {
-        onPageFinished()
+        onPageFinished(url)
     }
 
     override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
         if (request.isForMainFrame) {
-            onPageError(error.description?.toString())
+            onPageError(request.url?.toString(), error.description?.toString())
         }
     }
 }

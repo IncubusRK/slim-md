@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MarkLite"
+rootProject.name = "Strofa"
 include(":app")

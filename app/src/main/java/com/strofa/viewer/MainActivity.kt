@@ -1,4 +1,4 @@
-package com.marklite.viewer
+package com.strofa.viewer
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -17,7 +17,6 @@ import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import java.io.File
 
 class MainActivity : AppCompatActivity() {
 
@@ -256,20 +255,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openPicked(uri: Uri) {
-        UriPermissions.persistRead(this, uri)
+        if (Prefs.get(this).historyEnabled) {
+            UriPermissions.persistRead(this, uri)
+        }
         startActivity(ViewerActivity.intentFor(this, uri))
     }
 
     private fun openRecent(recent: RecentsStore.Recent) {
-        val uri = runCatching { Uri.parse(recent.uri) }.getOrNull()
-        if (uri == null) {
-            showUnavailableRecent(recent)
-            return
-        }
-        if (!canRead(uri)) {
-            showUnavailableRecent(recent)
-            return
-        }
+        val uri = runCatching { Uri.parse(recent.uri) }.getOrNull() ?: return
         try {
             startActivity(ViewerActivity.intentFor(this, uri, recent.name))
         } catch (e: SecurityException) {
@@ -279,18 +272,6 @@ class MainActivity : AppCompatActivity() {
         } catch (e: IllegalArgumentException) {
             showUnavailableRecent(recent)
         }
-    }
-
-    /** Cheap availability check performed on tap only (never for the whole list). */
-    private fun canRead(uri: Uri): Boolean = try {
-        if (uri.scheme == "file") {
-            val path = uri.path
-            path != null && File(path).isFile
-        } else {
-            contentResolver.openInputStream(uri)?.use { true } ?: false
-        }
-    } catch (e: Exception) {
-        false
     }
 
     private fun showUnavailableRecent(recent: RecentsStore.Recent) {

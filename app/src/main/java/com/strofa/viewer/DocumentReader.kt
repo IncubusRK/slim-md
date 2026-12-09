@@ -1,8 +1,9 @@
-package com.marklite.viewer
+package com.strofa.viewer
 
 import android.content.Context
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.FileNotFoundException
 import java.io.IOException
 import java.io.InputStream
 import java.nio.ByteBuffer
@@ -52,6 +53,14 @@ class DocumentReader(private val context: Context) {
             throw e
         } catch (e: SecurityException) {
             throw DocumentException(context.getString(R.string.error_security), security = true)
+        } catch (e: FileNotFoundException) {
+            val denied = e.message.orEmpty().contains("permission", ignoreCase = true) ||
+                e.message.orEmpty().contains("EACCES", ignoreCase = true)
+            throw DocumentException(
+                context.getString(if (denied) R.string.error_security else R.string.error_read),
+                security = denied,
+                missing = !denied,
+            )
         } catch (e: IOException) {
             val denied = e.message.orEmpty().contains("permission", ignoreCase = true) ||
                 e.message.orEmpty().contains("EACCES", ignoreCase = true)

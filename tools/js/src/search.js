@@ -7,6 +7,10 @@
 const HIGHLIGHT_ALL = "ml-find";
 const HIGHLIGHT_CURRENT = "ml-find-current";
 
+// Hard cap on created Range/Highlight objects. Protects the WebView from
+// pathological documents (e.g. millions of one-character matches).
+export const MAX_SEARCH_MATCHES = 2000;
+
 const BLOCK_SELECTOR =
   "p, li, td, th, h1, h2, h3, h4, h5, h6, pre, blockquote, figcaption, dd, dt";
 
@@ -25,6 +29,7 @@ export function createSearch({ root }) {
   let marks = [];
   let current = 0;
   let total = 0;
+  let capped = false;
 
   const canHighlight = supportsHighlights();
 
@@ -63,6 +68,7 @@ export function createSearch({ root }) {
     ranges = [];
     current = 0;
     total = 0;
+    capped = false;
   }
 
   /** Group text nodes by their nearest block so matches may span inline nodes. */
@@ -112,12 +118,18 @@ export function createSearch({ root }) {
   function collect(needle) {
     const found = [];
     const lowerNeedle = needle.toLowerCase();
-    for (const entry of blockMap().values()) {
+    const blocks = [...blockMap().values()];
+
+    outer: for (const entry of blocks) {
       const haystack = entry.text.toLowerCase();
       let from = 0;
       for (;;) {
         const at = haystack.indexOf(lowerNeedle, from);
         if (at < 0) break;
+        if (found.length >= MAX_SEARCH_MATCHES) {
+          capped = true;
+          break outer;
+        }
         const startPoint = offsetToPoint(entry, at);
         const endPoint = offsetToPoint(entry, at + lowerNeedle.length);
         if (startPoint && endPoint) {
@@ -214,7 +226,7 @@ export function createSearch({ root }) {
         const range = ranges[index];
         if (range) CSS.highlights.set(HIGHLIGHT_CURRENT, new Highlight(range));
       } catch (err) {
-        console.warn("[MarkLite] highlight paint failed", err);
+        console.warn("[Strofa] highlight paint failed", err);
       }
     } else {
       marks.forEach((list) => {
@@ -256,7 +268,12 @@ export function createSearch({ root }) {
   }
 
   function stats() {
-    return { total, index: total ? current : 0 };
+    return {
+      total,
+      index: total ? current : 0,
+      capped,
+      limit: MAX_SEARCH_MATCHES,
+    };
   }
 
   function search(nextQuery) {

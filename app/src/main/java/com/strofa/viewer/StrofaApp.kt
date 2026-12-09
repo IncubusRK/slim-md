@@ -1,10 +1,10 @@
-package com.marklite.viewer
+package com.strofa.viewer
 
 import android.app.Application
 import android.content.pm.ApplicationInfo
 import android.webkit.WebView
 
-class MarkLiteApp : Application() {
+class StrofaApp : Application() {
 
     override fun onCreate() {
         super.onCreate()

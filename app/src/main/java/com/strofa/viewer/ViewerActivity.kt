@@ -1,4 +1,4 @@
-package com.marklite.viewer
+package com.strofa.viewer
 
 import android.content.ActivityNotFoundException
 import android.content.ClipData
@@ -93,6 +93,7 @@ class ViewerActivity : AppCompatActivity() {
 
     private var backCallback: OnBackPressedCallback? = null
     private var loadGeneration = 0
+    private var pageGeneration = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         prefs = Prefs.get(this)
@@ -104,7 +105,7 @@ class ViewerActivity : AppCompatActivity() {
         appliedFont = prefs.fontFamily
         appliedScale = prefs.fontScale
 
-        setTheme(R.style.Theme_MarkLite_Viewer)
+        setTheme(R.style.Theme_Strofa_Viewer)
         super.onCreate(savedInstanceState)
         UiKit.edgeToEdge(this)
         window.setBackgroundDrawable(ColorDrawable(palette.bg))
@@ -209,8 +210,8 @@ class ViewerActivity : AppCompatActivity() {
         )
         webView.webViewClient = MarkdownWebViewClient(
             loader = loader,
-            onPageFinished = ::onPageFinished,
-            onPageError = ::onPageError,
+            onPageFinished = { url -> if (isCurrentPage(url)) onPageFinished() },
+            onPageError = { url, description -> if (isCurrentPage(url)) onPageError(description) },
             onExternalUrl = ::openExternal,
         )
     }
@@ -250,7 +251,7 @@ class ViewerActivity : AppCompatActivity() {
                 showLoading(getString(R.string.loading_rendering))
                 renderHint.visibility = View.VISIBLE
                 webView.scaleValue = prefs.fontScale
-                webView.loadUrl(WebContent.INDEX_URL)
+                loadViewerPage()
                 scheduleTimeout()
             }
         }
@@ -302,6 +303,7 @@ class ViewerActivity : AppCompatActivity() {
             val message: String,
             val security: Boolean = false,
             val uri: Uri? = null,
+            val autoRemoveFromRecents: Boolean = false,
         ) : LoadResult
 
         object Empty : LoadResult
@@ -340,11 +342,16 @@ class ViewerActivity : AppCompatActivity() {
                             message = e.message ?: getString(R.string.error_read),
                             security = e.security,
                             uri = parsed.uri,
+                            autoRemoveFromRecents = e.security || e.missing,
                         )
                     }
                 }
             } catch (e: DocumentException) {
-                LoadResult.Failure(e.message ?: getString(R.string.error_unsupported), e.security)
+                LoadResult.Failure(
+                    e.message ?: getString(R.string.error_unsupported),
+                    e.security,
+                    autoRemoveFromRecents = e.security || e.missing,
+                )
             } catch (e: Exception) {
                 LoadResult.Failure(getString(R.string.error_read))
             }
@@ -372,12 +379,14 @@ class ViewerActivity : AppCompatActivity() {
                 toolbar.subtitle = null
 
                 newSource.uri?.let { uri ->
-                    UriPermissions.persistRead(this, uri)
-                    recents.add(
-                        uri = uri.toString(),
-                        name = newSource.displayName,
-                        path = if (newSource.isLocalFile) uri.path else null,
-                    )
+                    if (prefs.historyEnabled) {
+                        UriPermissions.persistRead(this, uri)
+                        recents.add(
+                            uri = uri.toString(),
+                            name = newSource.displayName,
+                            path = if (newSource.isLocalFile) uri.path else null,
+                        )
+                    }
                 }
 
                 hideError()
@@ -386,20 +395,22 @@ class ViewerActivity : AppCompatActivity() {
                 webView.scaleValue = appliedScale
                 showLoading(getString(R.string.loading_rendering))
                 renderHint.visibility = View.VISIBLE
-                webView.loadUrl(WebContent.INDEX_URL)
+                loadViewerPage()
                 scheduleTimeout()
             }
             is LoadResult.Failure -> {
                 prepareFailed = true
                 val uri = result.uri
                 val wasInRecents = uri != null && recents.contains(uri.toString())
-                if (uri != null) {
-                    // Drop stale entries immediately so the list behind this screen is clean
-                    // even though MainActivity resumes before onDestroy runs.
+                if (result.autoRemoveFromRecents && uri != null) {
+                    // Only genuinely lost access (revoked grant / deleted file) cleans itself up.
                     forgetRecent(uri)
+                    failedUri = null
+                    showError(result.message, showRemove = false)
+                } else {
+                    failedUri = uri
+                    showError(result.message, showRemove = wasInRecents)
                 }
-                failedUri = uri
-                showError(result.message, wasInRecents)
             }
             LoadResult.Empty -> {
                 toast(R.string.error_empty_uri)
@@ -418,6 +429,18 @@ class ViewerActivity : AppCompatActivity() {
     private fun onPageFinished() {
         if (prepared == null) return
         bootDocument()
+    }
+
+    private fun loadViewerPage() {
+        pageGeneration++
+        webView.loadUrl("${WebContent.INDEX_URL}?g=$pageGeneration")
+    }
+
+    /** Ignores page callbacks that belong to a previous document load. */
+    private fun isCurrentPage(url: String?): Boolean {
+        if (url.isNullOrBlank()) return false
+        val generation = Uri.parse(url).getQueryParameter("g")?.toIntOrNull() ?: return false
+        return generation == pageGeneration
     }
 
     private fun onPageError(description: String?) {
@@ -461,6 +484,11 @@ class ViewerActivity : AppCompatActivity() {
     // ---- native bridge & page events ----
 
     private fun onNativeEvent(event: JSONObject) {
+        val eventDocId = event.optString("docId")
+        val currentDocId = prepared?.docId
+        if (eventDocId.isNotEmpty() && eventDocId != currentDocId) {
+            return
+        }
         when (event.optString("type")) {
             "rendered" -> {
                 rendered = true
@@ -618,10 +646,13 @@ class ViewerActivity : AppCompatActivity() {
         if (appearanceChanged) pushAppearance()
         ViewCompat.requestApplyInsets(rootView)
 
-        val rotationPosition = pendingRotationPosition
-        if (rotationPosition != null) {
-            pendingRotationPosition = null
-            main.postDelayed({ restorePosition(rotationPosition) }, 180)
+        // System rotation / resize: remember where we were and let the renderer keep its
+        // own anchor. After the WebView gets its new size, refresh the saved position.
+        if (lastPosition != null) {
+            pendingRotationPosition = lastPosition
+        }
+        if (rendered) {
+            main.postDelayed({ capturePosition() }, 220)
         }
     }
 
@@ -769,10 +800,12 @@ class ViewerActivity : AppCompatActivity() {
             when (item.itemId) {
                 MENU_COPY_MARKDOWN -> {
                     copySelectionMarkdown()
+                    mode.finish()
                     true
                 }
                 MENU_SHARE_FRAGMENT -> {
                     shareSelectionMarkdown()
+                    mode.finish()
                     true
                 }
                 else -> delegate.onActionItemClicked(mode, item)
@@ -796,11 +829,11 @@ class ViewerActivity : AppCompatActivity() {
 
     private fun copySelectionMarkdown() {
         withSelectionMarkdown { markdown ->
-            if (markdown.isNullOrBlank()) {
-                toast(R.string.toast_no_selection)
-            } else {
-                copyToClipboard("Markdown", markdown)
-                toast(R.string.toast_copied)
+            when {
+                markdown.isNullOrBlank() -> toast(R.string.toast_no_selection)
+                markdown.length > TEXT_SHARE_LIMIT -> toast(R.string.text_too_large)
+                copyToClipboard("Markdown", markdown) -> toast(R.string.toast_copied)
+                else -> toast(R.string.text_too_large)
             }
         }
     }
@@ -811,13 +844,17 @@ class ViewerActivity : AppCompatActivity() {
                 toast(R.string.toast_no_selection)
                 return@withSelectionMarkdown
             }
+            if (markdown.length > TEXT_SHARE_LIMIT) {
+                toast(R.string.text_too_large)
+                return@withSelectionMarkdown
+            }
             val send = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, markdown)
             }
             try {
                 startActivity(Intent.createChooser(send, getString(R.string.action_share_fragment)))
-            } catch (e: ActivityNotFoundException) {
+            } catch (e: RuntimeException) {
                 toast(R.string.toast_open_failed)
             }
         }
@@ -844,13 +881,22 @@ class ViewerActivity : AppCompatActivity() {
 
     private fun copyAllMarkdown() {
         val text = prepared?.text ?: return
-        copyToClipboard("Markdown", text)
-        toast(R.string.toast_copied)
+        when {
+            text.length > TEXT_SHARE_LIMIT -> toast(R.string.text_too_large)
+            copyToClipboard("Markdown", text) -> toast(R.string.toast_copied)
+            else -> toast(R.string.text_too_large)
+        }
     }
 
-    private fun copyToClipboard(label: String, text: String) {
-        val manager = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
-        manager.setPrimaryClip(ClipData.newPlainText(label, text))
+    private fun copyToClipboard(label: String, text: String): Boolean {
+        if (text.length > TEXT_SHARE_LIMIT) return false
+        val manager = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return false
+        return try {
+            manager.setPrimaryClip(ClipData.newPlainText(label, text))
+            true
+        } catch (e: RuntimeException) {
+            false
+        }
     }
 
     // ---- sharing ----
@@ -972,9 +1018,6 @@ class ViewerActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        if (!rendered) {
-            failedUri?.let { forgetRecent(it) }
-        }
         main.removeCallbacksAndMessages(null)
         cancelTimeout()
         if (::webView.isInitialized) {
@@ -1063,6 +1106,7 @@ class ViewerActivity : AppCompatActivity() {
     companion object {
         private const val KEY_POSITION = "viewer.position"
         private const val RENDER_TIMEOUT_MS = 20_000L
+        private const val TEXT_SHARE_LIMIT = 500 * 1024
 
         private const val MENU_COPY_MARKDOWN = 0x4D4C01
         private const val MENU_SHARE_FRAGMENT = 0x4D4C02

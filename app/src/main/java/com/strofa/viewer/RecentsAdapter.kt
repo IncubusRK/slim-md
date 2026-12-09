@@ -1,4 +1,4 @@
-package com.marklite.viewer
+package com.strofa.viewer
 
 import android.text.format.DateUtils
 import android.view.LayoutInflater

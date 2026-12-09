@@ -85,10 +85,10 @@ async function main() {
 
   const suspicious = packages.filter((p) => !isPermissive(p.license));
   const lines = [];
-  lines.push("MarkLite — лицензии сторонних компонентов");
+  lines.push("Strofa — лицензии сторонних компонентов");
   lines.push("========================================");
   lines.push("");
-  lines.push("Собственный код MarkLite распространяется по лицензии MIT (см. LICENSE).");
+  lines.push("Собственный код Strofa распространяется по лицензии MIT (см. LICENSE).");
   lines.push("Сторонние компоненты ниже сохраняют свои лицензии.");
   lines.push("");
   lines.push("Примечания:");

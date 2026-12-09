@@ -35,14 +35,14 @@
 
             <TextView
                 android:id="@+id/section_appearance"
-                style="@style/TextAppearance.MarkLite.Section"
+                style="@style/TextAppearance.Strofa.Section"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/section_appearance" />
 
             <TextView
                 android:id="@+id/label_scheme"
-                style="@style/TextAppearance.MarkLite.Label"
+                style="@style/TextAppearance.Strofa.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -58,7 +58,7 @@
 
             <TextView
                 android:id="@+id/label_brightness"
-                style="@style/TextAppearance.MarkLite.Label"
+                style="@style/TextAppearance.Strofa.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
@@ -100,7 +100,7 @@
 
             <TextView
                 android:id="@+id/section_text"
-                style="@style/TextAppearance.MarkLite.Section"
+                style="@style/TextAppearance.Strofa.Section"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/section_gap"
@@ -108,7 +108,7 @@
 
             <TextView
                 android:id="@+id/label_font"
-                style="@style/TextAppearance.MarkLite.Label"
+                style="@style/TextAppearance.Strofa.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -207,7 +207,7 @@
 
             <TextView
                 android:id="@+id/label_size"
-                style="@style/TextAppearance.MarkLite.Label"
+                style="@style/TextAppearance.Strofa.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
@@ -231,7 +231,7 @@
 
             <TextView
                 android:id="@+id/section_recent"
-                style="@style/TextAppearance.MarkLite.Section"
+                style="@style/TextAppearance.Strofa.Section"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/section_gap"

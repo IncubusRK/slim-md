@@ -1,4 +1,4 @@
-# MarkLite
+# Strofa
 
 Лёгкий просмотрщик Markdown для Android: GFM-таблицы, Mermaid, подсветка кода, светлая/тёмная тема,
 поиск, копирование исходного Markdown из выделения, шаринг файла и диаграмм (PNG).
@@ -14,6 +14,22 @@
 | Светлая тема | Тёмная тема |
 |---|---|
 | ![Читалка, светлая тема](docs/screenshots/viewer-light.webp) | ![Читалка, тёмная тема](docs/screenshots/viewer-dark.webp) |
+
+## Ограничения
+
+- Только чтение: файлы не редактируются.
+- Документы до 25 МБ; файлы больше — понятная ошибка.
+- Внешние картинки — только `https` (cleartext запрещён), относительные картинки рядом с `.md`
+  подгружаются при открытии по `file://`; для `content://` (SAF) соседние файлы недоступны —
+  показывается аккуратная заглушка.
+- Поиск подсвечивает первые 2000 совпадений на документ (защита от OOM на больших файлах).
+- Экспорт PNG ограничен 8000 px по стороне и 24 Мп площади; для гигантских схем показывается отказ.
+
+## Проверка
+
+- `tools/js/test/smoke.mjs` — рендерер: offsets, копирование, поиск, темы, mermaid, PNG, скелетон.
+- `scripts/smoke.ps1` — эмулятор: открытие `content://`, светлая/тёмная тема, поворот, логи.
+- `scripts/stress-doc.ps1` — генератор документа ~950 КБ для проверки загрузки/скелетона.
 
 ## Сборка
 
@@ -37,7 +53,7 @@ npm run build
 
 ## Структура
 
-- `app/src/main/java/com/marklite/viewer` — нативная оболочка.
+- `app/src/main/java/com/Strofa/viewer` — нативная оболочка.
 - `app/src/main/assets/viewer` — HTML/CSS/JS страница просмотра (`viewer.js` — сборка).
 - `tools/js` — исходники рендерера и сборка (esbuild).
 - `docs/CONTRACT.md` — интерфейсы нативной части и WebView.
@@ -49,15 +65,15 @@ npm run build
    `powershell
    git init
    git add .
-   git commit -m "MarkLite 1.0"
-   git remote add origin https://github.com/<user>/marklite.git
+   git commit -m "Strofa 1.0"
+   git remote add origin https://github.com/<user>/Strofa.git
    git push -u origin main
    `
 2. CI уже настроен (.github/workflows/android.yml): на push/PR собираются debug и release APK,
    на тег * они прикрепляются к GitHub Release.
 3. Подпись релиза. Сгенерировать ключ (один раз, хранить в тайне):
    `powershell
-   keytool -genkeypair -v -keystore release.jks -alias marklite -keyalg RSA -keysize 4096 -validity 10000
+   keytool -genkeypair -v -keystore release.jks -alias Strofa -keyalg RSA -keysize 4096 -validity 10000
    `
    Локально — скопировать keystore.properties.example в keystore.properties и указать путь/пароли
    (keystore.properties и *.jks в .gitignore). Для CI — добавить secrets:

@@ -1,4 +1,4 @@
-/* MarkLite WebView viewer styles.
+/* Strofa WebView viewer styles.
  *
  * All colors come from CSS variables applied by the renderer from themes.json.
  * The :root values below are only a pre-JS fallback (and the dark pair used
@@ -965,8 +965,9 @@ mark.ml-find.ml-find-current {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.9em;
-  height: 2.6em;
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
   padding: 0 0.5em;
   border: 1px solid var(--border);
   border-radius: 0.6em;
