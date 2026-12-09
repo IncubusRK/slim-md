@@ -881,6 +881,8 @@ class ViewerActivity : AppCompatActivity() {
 
     private fun shareFile(file: File, mime: String) {
         if (isFinishing || isDestroyed) return
+        // Opportunistic cleanup; the file being shared is explicitly preserved.
+        Thread({ CacheCleaner.pruneShared(cacheDir, keep = file) }, "ml-cache-cleanup").start()
         val uri = try {
             FileProvider.getUriForFile(this, "$packageName.files", file)
         } catch (e: IllegalArgumentException) {

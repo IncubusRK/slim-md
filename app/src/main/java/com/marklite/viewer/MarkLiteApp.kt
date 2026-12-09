@@ -18,5 +18,10 @@ class MarkLiteApp : Application() {
         if (debuggable) {
             WebView.setWebContentsDebuggingEnabled(true)
         }
+
+        // Housekeeping off the main thread: shared images/PNGs older than three days.
+        Thread({
+            CacheCleaner.pruneShared(cacheDir)
+        }, "ml-cache-cleanup").start()
     }
 }

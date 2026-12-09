@@ -6,6 +6,14 @@
 - `minSdk 31`, `targetSdk 36`, Kotlin + AppCompat, без Compose и Material.
 - Рендеринг — WebView с полностью офлайн-сборкой: remark + DOMPurify + highlight.js + mermaid.
 - Регистрируется в системе для `.md` и `text/plain` (VIEW/SEND/OPEN_DOCUMENT).
+- 22 цветовые схемы, три шрифта, поиск, полноэкранный просмотр диаграмм и картинок,
+  шаринг `.md` и изображений в исходном формате, недавние с возможностью отключить историю.
+
+## Скриншоты
+
+| Светлая тема | Тёмная тема |
+|---|---|
+| ![Читалка, светлая тема](docs/screenshots/viewer-light.webp) | ![Читалка, тёмная тема](docs/screenshots/viewer-dark.webp) |
 
 ## Сборка
 

@@ -36,6 +36,8 @@ class DocumentReader(private val context: Context) {
         } catch (e: IOException) {
             throw DocumentException(context.getString(R.string.error_write))
         }
+        // prepare() runs on a worker thread: trim stale docs without touching the new one.
+        CacheCleaner.pruneDocs(context.cacheDir, file)
         return Prepared(id, file, text)
     }
 
