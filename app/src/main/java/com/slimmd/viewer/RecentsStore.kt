@@ -113,7 +113,7 @@ class RecentsStore(context: Context) {
     }
 
     companion object {
-        private const val PREFS_NAME = "Strofa_recents"
+        private const val PREFS_NAME = "SlimMD_recents"
         private const val KEY_ITEMS = "items"
         private const val MAX_ITEMS = 20
     }

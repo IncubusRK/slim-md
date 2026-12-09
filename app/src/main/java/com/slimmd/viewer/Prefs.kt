@@ -96,7 +96,7 @@ class Prefs private constructor(context: Context) {
         const val MAX_FONT_SCALE = 2.2f
         const val DEFAULT_FONT_SCALE = 1.0f
 
-        private const val PREFS_NAME = "Strofa_prefs"
+        private const val PREFS_NAME = "SlimMD_prefs"
         private const val KEY_SCHEME = "scheme_id"
         private const val KEY_BRIGHTNESS = "brightness_mode"
         private const val KEY_FONT = "font_family"

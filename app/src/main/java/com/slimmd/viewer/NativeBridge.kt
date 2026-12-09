@@ -339,7 +339,7 @@ class NativeBridge(
         private const val MAX_SAVE_PNG_BYTES = 24L * 1024 * 1024
         private const val NETWORK_TIMEOUT_MS = 15_000
         private const val MAX_NAME_LENGTH = 100
-        private const val DEFAULT_USER_AGENT = "Mozilla/5.0 (Linux; Android) Strofa"
+        private const val DEFAULT_USER_AGENT = "Mozilla/5.0 (Linux; Android) SlimMD"
 
         fun sanitizePngName(fileName: String?): String {
             val safe = FileNames.sanitize(fileName, "diagram.png", ".png")
