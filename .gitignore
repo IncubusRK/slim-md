@@ -13,5 +13,6 @@ keystore.properties
 release.jks
 
 screenshots/
+dist/
 *.log
 
