@@ -12,7 +12,7 @@ keystore.properties
 *.keystore
 release.jks
 
-screenshots/
-dist/
+/screenshots/
+/dist/
 *.log
 

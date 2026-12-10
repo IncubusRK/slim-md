@@ -53,38 +53,8 @@ npm run build
 
 ## Структура
 
-- `app/src/main/java/com/Slim MD/viewer` — нативная оболочка.
+- `app/src/main/java/com/slimmd/viewer` — нативная оболочка.
 - `app/src/main/assets/viewer` — HTML/CSS/JS страница просмотра (`viewer.js` — сборка).
 - `tools/js` — исходники рендерера и сборка (esbuild).
 - `docs/CONTRACT.md` — интерфейсы нативной части и WebView.
 - `sample` — демо-документы для проверки.
-
-## Публикация на GitHub и релизная сборка
-
-1. git init, первый коммит, затем создать репозиторий и запушить:
-   `powershell
-   git init
-   git add .
-   git commit -m "Slim MD 1.0"
-   git remote add origin https://github.com/<user>/Slim MD.git
-   git push -u origin main
-   `
-2. CI уже настроен (.github/workflows/android.yml): на push/PR собираются debug и release APK,
-   на тег * они прикрепляются к GitHub Release.
-3. Подпись релиза. Сгенерировать ключ (один раз, хранить в тайне):
-   `powershell
-   keytool -genkeypair -v -keystore release.jks -alias Slim MD -keyalg RSA -keysize 4096 -validity 10000
-   `
-   Локально — скопировать keystore.properties.example в keystore.properties и указать путь/пароли
-   (keystore.properties и *.jks в .gitignore). Для CI — добавить secrets:
-   KEYSTORE_BASE64 ([Convert]::ToBase64String([IO.File]::ReadAllBytes("release.jks"))),
-   KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD.
-4. Выпуск версии: поднять ersionCode/ersionName в pp/build.gradle.kts, затем
-   `powershell
-   git tag v1.0.0
-   git push origin v1.0.0
-   `
-   Workflow соберёт APK и создаст релиз.
-
-Без keystore.properties релизная сборка подписывается debug-ключом — удобно для личных сборок,
-но для публичного релиза нужен свой ключ (иначе обновления не установятся поверх).
